@@ -293,7 +293,7 @@ const PhoneVideoScene = ({s}) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: PHONE_TOP + PHONE_H + 28, display: 'flex', justifyContent: 'center', gap: 20}}>
         {(s.chips || []).map((c, i) => {
           const p = ease((t - (chipAt + i * chipGap)) / 0.35);
-          return (<div key={i} style={{fontFamily: FONT, fontWeight: 800, fontSize: 50, color: '#2a1d00', background: ACCENT, padding: '8px 36px', borderRadius: 50,
+          return (<div key={i} style={{fontFamily: FONT, fontWeight: 800, fontSize: (s.chips || []).length > 2 ? 40 : 50, whiteSpace: 'nowrap', color: '#2a1d00', background: ACCENT, padding: '8px 26px', borderRadius: 50,
             opacity: p, transform: `translateY(${(1 - p) * 24}px) scale(${0.85 + 0.15 * p})`, boxShadow: '0 10px 36px rgba(0,0,0,.4)'}}>{c}</div>);
         })}
       </div>
