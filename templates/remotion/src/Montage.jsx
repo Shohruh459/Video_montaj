@@ -154,16 +154,16 @@ const fmtNum = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, 
 const useT = () => useCurrentFrame() / 30;
 
 // Doimiy fon (sahnalar o'zgarganda ham uzluksiz): to'q gradient + sekin siljuvchi olti burchakli to'r
-const Bg = () => {
+const Bg = ({colors, line = '#9fb0ff'}) => {
   const f = useCurrentFrame();
   const ACCENT = useContext(AccentCtx);
   const dx = (f * 0.35) % 104, dy = (f * 0.2) % 180;
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(120% 75% at 50% 15%, #1e2750 0%, #0d1226 58%, #070a17 100%)'}}>
+    <AbsoluteFill style={{background: `radial-gradient(120% 75% at 50% 15%, ${(colors || [])[0] || '#1e2750'} 0%, ${(colors || [])[1] || '#0d1226'} 58%, ${(colors || [])[2] || '#070a17'} 100%)`}}>
       <svg width="1080" height="1920" style={{position: 'absolute', opacity: 0.17}}>
         <defs>
           <pattern id="hexgrid" width="104" height="180" patternUnits="userSpaceOnUse" patternTransform={`translate(${dx} ${dy})`}>
-            <path d="M52 0 L104 30 L104 90 L52 120 L0 90 L0 30 Z M52 120 L52 180" fill="none" stroke="#9fb0ff" strokeWidth="2" />
+            <path d="M52 0 L104 30 L104 90 L52 120 L0 90 L0 30 Z M52 120 L52 180" fill="none" stroke={line} strokeWidth="2" />
           </pattern>
         </defs>
         <rect width="1080" height="1920" fill="url(#hexgrid)" />
@@ -279,7 +279,7 @@ const PhoneVideoScene = ({s}) => {
   const t = useT();
   const cues = s.cues || [];
   const enter = ease(t / 0.5);
-  const c1 = cues[1] || {from: 3, to: 7};
+  const c1 = cues[1] || (cues[0] ? {from: 0.4 * cues[0].to, to: cues[0].to} : {from: 3, to: 7});
   const chipAt = c1.from + 0.56 * (c1.to - c1.from), chipGap = 0.44 * (c1.to - c1.from) / 3;
   return (
     <>
@@ -528,7 +528,11 @@ const PhotoScene = ({s, dur}) => {
         {d ? (
           <div style={{position: 'absolute', inset: 0, opacity: dp, WebkitMaskImage: `url(${staticFile(d.mask)})`, WebkitMaskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat'}}>
             <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: homography(q, d.w, d.h)}}>
-              <AppUI w={d.w} h={d.h} variant={d.variant} t={Math.max(0, t - (d.at ?? 0.6))} accent={d.accent || '#ff9a2e'} />
+              {d.image ? (
+                <div style={{width: d.w, height: d.h, borderRadius: 18, overflow: 'hidden', background: '#fff'}}>
+                  <Img src={staticFile(d.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%', display: 'block'}} />
+                </div>
+              ) : <AppUI w={d.w} h={d.h} variant={d.variant} t={Math.max(0, t - (d.at ?? 0.6))} accent={d.accent || '#ff9a2e'} />}
             </div>
           </div>
         ) : null}
@@ -545,7 +549,7 @@ const PhotoScene = ({s, dur}) => {
         <>
           <AbsoluteFill style={{background: 'rgba(25,10,0,.62)', opacity: cp}} />
           <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', opacity: cp, transform: `translateY(${(1 - cp) * 30}px)`}}>
-            <div style={{display: 'inline-block', fontFamily: DISPLAY, fontWeight: 800, fontSize: 92, color: '#2a1500', background: ACCENT, padding: '10px 52px', borderRadius: 30, boxShadow: '0 14px 44px rgba(0,0,0,.5)'}}>{c.brand}</div>
+            <div style={{display: 'inline-block', fontFamily: DISPLAY, fontWeight: 800, fontSize: 92, color: c.brandInk || '#2a1500', background: c.brandBg || ACCENT, padding: '10px 52px', borderRadius: 30, boxShadow: '0 14px 44px rgba(0,0,0,.5)'}}>{c.brand}</div>
             <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 44, color: '#fff', marginTop: 30, lineHeight: 1.25, whiteSpace: 'pre-line', textShadow: '0 4px 20px rgba(0,0,0,.7)'}}>{c.tagline}</div>
           </div>
           <div style={{position: 'absolute', left: 0, right: 0, top: 780, textAlign: 'center', opacity: ease((t - (cues[0]?.from ?? 0.3)) / 0.5), transform: `scale(${0.85 + 0.15 * ease((t - (cues[0]?.from ?? 0.3)) / 0.5)})`}}>
@@ -553,7 +557,7 @@ const PhotoScene = ({s, dur}) => {
             <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 64, color: '#fff', marginTop: 8, textShadow: '0 4px 20px rgba(0,0,0,.7)'}}>{c.bigSub}</div>
           </div>
           <div style={{position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', justifyContent: 'center', opacity: pp, transform: `scale(${0.85 + 0.15 * pp})`}}>
-            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 70, color: '#2a1500', background: ACCENT, padding: '16px 48px', borderRadius: 60, whiteSpace: 'nowrap', boxShadow: `0 12px 44px rgba(0,0,0,.5), 0 0 ${40 * pp}px ${ACCENT}88`}}>{c.phone}</div>
+            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 70, color: c.ink || '#2a1500', background: ACCENT, padding: '16px 48px', borderRadius: 60, whiteSpace: 'nowrap', boxShadow: `0 12px 44px rgba(0,0,0,.5), 0 0 ${40 * pp}px ${ACCENT}88`}}>{c.phone}</div>
           </div>
         </>
       ) : null}
@@ -561,14 +565,14 @@ const PhotoScene = ({s, dur}) => {
   );
 };
 
-export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titlePos, xfadeFrames, subBottom = 200, subSize = 38, karaoke = false, subMode = 'color', subBox = true, badge, bg = false, fontBody, fontDisplay}) => {
+export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titlePos, xfadeFrames, subBottom = 200, subSize = 38, karaoke = false, subMode = 'color', subBox = true, badge, bg = false, bgColors, bgLine, fontBody, fontDisplay}) => {
   const X = xfadeFrames ?? X_DEFAULT;
   let start = 0;
   return (
     <AccentCtx.Provider value={accent || DEFAULT_ACCENT}>
     <AbsoluteFill style={{background: '#000', ...(fontBody ? {'--fb': `"${fontBody}", ${STACK}`} : {}), ...(fontDisplay || fontBody ? {'--fd': `"${fontDisplay || fontBody}", ${STACK}`} : {})}}>
       {(fontBody || fontDisplay) ? <FontGate families={[fontBody, fontDisplay].filter(Boolean)} /> : null}
-      {bg ? <Bg /> : null}
+      {bg ? <Bg colors={bgColors} line={bgLine} /> : null}
       {scenes.map((s, i) => {
         const dur = Math.round(s.dur * 30);
         const at = start;

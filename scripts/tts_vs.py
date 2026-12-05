@@ -33,9 +33,11 @@ def ensure_profile():
     return json.loads(out)["id"]
 
 
-def synth_line(profile_id, line, seed, speed):
+def synth_line(profile_id, line, seed, speed, guidance=None):
     body = {k: CFG[k] for k in ("model", "language", "response_format")}
     body.update(voice=profile_id, input=line, seed=seed, speed=speed)
+    if guidance:
+        body["guidance_scale"] = guidance  # kattaroq qiymat — jonliroq/ifodaliroq intonatsiya (instruct klon ovozda ishlamaydi)
     req = urllib.request.Request(CFG["api"], json.dumps(body).encode(), {"Content-Type": "application/json"})
     return urllib.request.urlopen(req, timeout=900).read()
 

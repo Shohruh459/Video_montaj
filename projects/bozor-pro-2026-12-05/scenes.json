@@ -1,7 +1,7 @@
 {
   "publicDir": "broll",
   "bg": true,
-  "accent": "#ff9a2e",
+  "accent": "#3ecf8e",
   "karaoke": true,
   "subMode": "color",
   "subBox": false,
@@ -20,9 +20,9 @@
       "head": "Bozor pro",
       "headAccent": 0,
       "headSize": 110,
-      "nosub": false,
       "device": {
         "mask": "owner_screen.png",
+        "image": "app_home.png",
         "quad": [
           [
             220,
@@ -43,8 +43,7 @@
         ],
         "w": 360,
         "h": 420,
-        "variant": "order",
-        "at": 0.9
+        "at": 0.7
       }
     },
     {
@@ -57,10 +56,11 @@
         "oy": 54
       },
       "head": "Onlayn\nbuyurtma",
-      "headSize": 96,
       "headAccent": 1,
+      "headSize": 96,
       "device": {
         "mask": "man_screen.png",
+        "image": "app_home.png",
         "quad": [
           [
             535,
@@ -81,9 +81,19 @@
         ],
         "w": 300,
         "h": 630,
-        "variant": "list",
         "at": 0.5
       }
+    },
+    {
+      "kind": "screen",
+      "frame": "phone",
+      "src": "app.mp4",
+      "from": 0,
+      "rate": 1,
+      "chips": [
+        "Restoran",
+        "Xarita"
+      ]
     },
     {
       "kind": "photo",
@@ -94,9 +104,9 @@
         "ox": 50,
         "oy": 70
       },
-      "head": "Bitta\nonlayn doʻkon",
-      "headSize": 96,
-      "headAccent": 1
+      "head": "Mazali taom",
+      "headAccent": 0,
+      "headSize": 100
     },
     {
       "kind": "photo",
@@ -108,8 +118,8 @@
         "oy": 50
       },
       "head": "Yangi\nmijozlar",
-      "headSize": 96,
-      "headAccent": 1
+      "headAccent": 1,
+      "headSize": 96
     },
     {
       "kind": "photo",
@@ -121,21 +131,24 @@
         "ox": 50,
         "oy": 70
       },
+      "shadeTop": 0.0,
       "cta": {
-        "brand": "Bozor pro",
+        "brand": "BOZOR PRO",
+        "brandBg": "#0f6751",
+        "brandInk": "#ffffff",
+        "ink": "#04281d",
         "tagline": "Zarafshon restoranlari\nbitta onlayn doʻkonda",
         "big": "30 KUN",
         "bigSub": "MUTLAQO TEKIN",
         "phone": "93 316 97 13",
         "phoneCue": 1
-      },
-      "shadeTop": 0.0
+      }
     }
   ],
   "build": {
     "name": "bozor-pro",
     "format": "vertical",
-    "target_duration": 26,
+    "target_duration": 28,
     "lead": 0.3,
     "tail": 1.2,
     "min_pause": 0.3,
@@ -148,8 +161,15 @@
     "sub_per_line": 26,
     "sub_wrap": 24,
     "sub_max_lines": 2,
-    "sub_balance": true
+    "sub_balance": true,
+    "tts_guidance": 3.0
   },
   "fontBody": "Montserrat",
-  "fontDisplay": "Montserrat"
+  "fontDisplay": "Montserrat",
+  "bgColors": [
+    "#14604a",
+    "#0a2f25",
+    "#041510"
+  ],
+  "bgLine": "#7be0b3"
 }

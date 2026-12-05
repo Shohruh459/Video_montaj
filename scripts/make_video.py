@@ -56,12 +56,13 @@ if b.get("sub_lines"):
 pid = None; parts = []
 ref_sig = hashlib.sha1((tts_vs.ROOT / tts_vs.CFG["ref_audio"]).read_bytes()).hexdigest()[:8]
 for i, line in enumerate(lines):
-    key = hashlib.sha1(f"{line}|{speed}|{seed}|{ref_sig}".encode()).hexdigest()[:16]
+    guid = b.get("tts_guidance")  # ixtiyoriy: jonliroq intonatsiya (kesh kaliti faqat berilganda o'zgaradi)
+    key = hashlib.sha1((f"{line}|{speed}|{seed}|{ref_sig}" + (f"|g{guid}" if guid else "")).encode()).hexdigest()[:16]
     f = cache / f"{key}.wav"
     if not f.exists():
         if pid is None:
             tts_vs.check_backend(); pid = tts_vs.ensure_profile()
-        f.write_bytes(tts_vs.synth_line(pid, line, seed, speed))
+        f.write_bytes(tts_vs.synth_line(pid, line, seed, speed, guid))
         print(f"[ovoz {i+1}/{len(lines)}] yaratildi: {line[:48]}")
     else:
         print(f"[ovoz {i+1}/{len(lines)}] keshdan: {line[:48]}")

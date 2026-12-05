@@ -202,3 +202,9 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Ovoz: backend litsenziyani qabul qilishni so'radi (`model_licence_required`, POST `/models/licenses/accept`) — foydalanuvchi tasdig'isiz qabul qilmadim. Vizual draft (soxta jim ovoz bilan) ishladi: 5 sahna, kadrlar tekshirildi. Ovoz tasdiqlansa: `bash scripts/start_voice.sh` (model yuklangan bo'lsa), accept, `python3 scripts/make_video.py projects/bozor-pro-2026-12-05 --draft`.
 - Muhit eslatma: yangi konteynerda `npm ci` (templates/remotion), `pip install -r requirements.txt`, VoiceStudio klon+setup (~5 GB) va model (3.3 GB) qayta o'rnatildi; `library/music` yo'q → musiqa yo'q.
 - Ochiq: logotip/ranglar, haqiqiy ilova ekrani, yetkazib berish bormi, "30 kun tekin" shartlari, telefon formati, tijoriy ovoz/musiqa, rasmdagi AI yozuvlar ("CAFE NAVOI").
+
+## Bozor pro v2 (2026-12-06)
+- Foydalanuvchi haqiqiy mini app yozuvini yubordi (`raw/app_recording.mp4`, Telegram mini app, yashil #0f6751). Birinchi yuborilgan fayl kesilgan edi (2.6 s). Yozuv oxirida (~50 s) ochiq ilovalar ro'yxatida shaxsiy chat/Claude oynasi ko'rinadi — ISHLATILMAYDI (faqat 11.5–22 s bo'lagi `broll/app.mp4`, status bar kesilgan).
+- Ovoz: variant №2 tanlandi = `build.tts_guidance: 3.0` (seed 42). `tts_vs.synth_line(..., guidance)`; `instruct` klon ovozda e'tiborsiz (sinalgan). Model litsenziyasi foydalanuvchi ruxsati bilan SINOV uchun qabul qilingan.
+- `photo` sahnasi: `device.image` (haqiqiy ekran rasmi), `cta.brandBg/brandInk/ink`; `bgColors`/`bgLine` (Bg rangi); PhoneVideoScene chiplari 1 qatorli sahnada ham chiqadi.
+- 6 sahna / 7 ovoz qatori, 26.5 s, qc toza (−14.0 LUFS, TP −4.3). Musiqa yo'q.
