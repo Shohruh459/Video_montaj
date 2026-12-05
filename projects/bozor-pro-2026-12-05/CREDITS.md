@@ -1,2 +1,7 @@
 - Rasmlar (5 ta, 9:16): buyurtmachi taqdim etgan (AI-generatsiya, 2026-12-05); manba va huquqlari buyurtmachida. Rasm ichidagi AI yozuvlar ("CAFE NAVOI", "...OVQATLANISH") haqiqiy brend emas.
 - Ovoz: VoiceStudio/OmniVoice (CC-BY-NC) — faqat demo. Musiqa: hali yo'q.
+- pixabay_video_316572.mp4 — Pixabay #316572, muallif: BrunoBaly, https://pixabay.com/videos/id-316572/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-05
+- pixabay_video_225422.mp4 — Pixabay #225422, muallif: AttilaPergel, https://pixabay.com/videos/id-225422/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-05
+- pixabay_video_160868.mp4 — Pixabay #160868, muallif: alberthbq, https://pixabay.com/videos/id-160868/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-05
+- pixabay_video_219083.mp4 — Pixabay #219083, muallif: kalsstockmedia, https://pixabay.com/videos/id-219083/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-05
+- Hook: pixabay_video_316572.mp4 ishlatilgan (pitsa tayyorlash, BrunoBaly, Pixabay Content License). Boshqa yuklangan nomzodlar (225422, 160868, 219083) ishlatilmagan.

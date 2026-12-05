@@ -10,6 +10,21 @@
   "scenes": [
     {
       "kind": "photo",
+      "video": "pixabay_video_316572.mp4",
+      "from": 0.0,
+      "kb": {
+        "from": 1.0,
+        "to": 1.06,
+        "ox": 50,
+        "oy": 55
+      },
+      "head": "TOʻXTANG!",
+      "headAccent": 0,
+      "headSize": 130,
+      "headTop": 280
+    },
+    {
+      "kind": "photo",
       "image": "owner.jpg",
       "kb": {
         "from": 1.0,

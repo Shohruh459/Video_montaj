@@ -524,7 +524,12 @@ const PhotoScene = ({s, dur}) => {
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: TOP, width: 1080, height: HGT, transform: `scale(${z})`, transformOrigin: `${kb.ox}% ${kb.oy}%`}}>
-        <Img src={staticFile(s.image)} style={{width: 1080, height: HGT, display: 'block', filter: s.filter || 'saturate(1.08) contrast(1.04)'}} />
+        {s.video ? (
+          <OffthreadVideo src={staticFile(s.video)} muted startFrom={Math.round((s.from || 0) * 30)}
+            style={{width: 1080, height: HGT, display: 'block', objectFit: 'cover', filter: s.filter || 'saturate(1.1) contrast(1.05)'}} />
+        ) : (
+          <Img src={staticFile(s.image)} style={{width: 1080, height: HGT, display: 'block', filter: s.filter || 'saturate(1.08) contrast(1.04)'}} />
+        )}
         {d ? (
           <div style={{position: 'absolute', inset: 0, opacity: dp, WebkitMaskImage: `url(${staticFile(d.mask)})`, WebkitMaskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat'}}>
             <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: homography(q, d.w, d.h)}}>

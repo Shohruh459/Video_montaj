@@ -213,3 +213,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Qo'shildi: "Birinchilardan bo'ling…" matni, Instagram→havola→Telegram mini app yo'riqnomasi (`broll/ig.mp4` = `raw/ig_profile.mp4` ning 0–7 s, profil sarlavhasi; pastdagi "Пока нет публикаций" kesilgan). 9 ovoz qatori / 8 sahna, 34.8 s, qc toza.
 - Hook: foydalanuvchi yuborgan 1-video (`@zeroflexnz` reel yozuvi) — BOSHQA MUALLIF, ruxsatsiz ishlatilmadi (CLAUDE.md: faqat litsenziyali). Muallif yozma roziligi yoki litsenziyali/o'z hook kerak.
 - IG yozuvi: havola ochilishi "Загрузка…" da qotgan — mini app ochilish kadri yo'q; IG interfeysi ruscha; profil bo'sh (0 post, 1 obunachi) — reklama chiqarishdan oldin kontent joylash tavsiya.
+
+## Bozor pro v4 (2026-12-06) — litsenziyali hook
+- Pixabay kaliti muhitda (`PIXABAY_API_KEY`, domenlar ochiq). Yuklash 429 (CDN limit) beradi — skriptni 60 s oralatib qayta urinish ishladi (UA/referer bilan aylanib o'tish MUMKIN EMAS, auto-mode rad etdi).
+- Hook: `pixabay_video_316572.mp4` (pitsa, BrunoBaly) → `PhotoScene` `video` maydoni; yangi birinchi ovoz qatori "Restoran egasi, bir daqiqa to'xtang!" + "TO'XTANG!" sarlavha. Jami 37.1 s, qc toza. Boshqa nomzodlar (225422 olov, 160868 piyoz, 219083 guruch-AI) yuklangan, ishlatilmagan.
+- Pixabay'da vertikal videolar ko'p "ai generated" teg bilan — tanlashda ayt.
