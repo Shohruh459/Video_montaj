@@ -123,13 +123,38 @@
     },
     {
       "kind": "photo",
-      "span": 2,
       "image": "family.jpg",
       "kb": {
         "from": 1.08,
         "to": 1.0,
         "ox": 50,
         "oy": 70
+      },
+      "head": "Birinchilardan\nboʻling!",
+      "headAccent": 1,
+      "headSize": 96
+    },
+    {
+      "kind": "screen",
+      "frame": "phone",
+      "src": "ig.mp4",
+      "from": 0,
+      "rate": 1,
+      "chips": [
+        "1 Instagram",
+        "2 Havola",
+        "3 Telegram"
+      ]
+    },
+    {
+      "kind": "photo",
+      "span": 2,
+      "image": "owner.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.08,
+        "ox": 40,
+        "oy": 60
       },
       "shadeTop": 0.0,
       "cta": {

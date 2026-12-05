@@ -208,3 +208,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Ovoz: variant №2 tanlandi = `build.tts_guidance: 3.0` (seed 42). `tts_vs.synth_line(..., guidance)`; `instruct` klon ovozda e'tiborsiz (sinalgan). Model litsenziyasi foydalanuvchi ruxsati bilan SINOV uchun qabul qilingan.
 - `photo` sahnasi: `device.image` (haqiqiy ekran rasmi), `cta.brandBg/brandInk/ink`; `bgColors`/`bgLine` (Bg rangi); PhoneVideoScene chiplari 1 qatorli sahnada ham chiqadi.
 - 6 sahna / 7 ovoz qatori, 26.5 s, qc toza (−14.0 LUFS, TP −4.3). Musiqa yo'q.
+
+## Bozor pro v3 (2026-12-06)
+- Qo'shildi: "Birinchilardan bo'ling…" matni, Instagram→havola→Telegram mini app yo'riqnomasi (`broll/ig.mp4` = `raw/ig_profile.mp4` ning 0–7 s, profil sarlavhasi; pastdagi "Пока нет публикаций" kesilgan). 9 ovoz qatori / 8 sahna, 34.8 s, qc toza.
+- Hook: foydalanuvchi yuborgan 1-video (`@zeroflexnz` reel yozuvi) — BOSHQA MUALLIF, ruxsatsiz ishlatilmadi (CLAUDE.md: faqat litsenziyali). Muallif yozma roziligi yoki litsenziyali/o'z hook kerak.
+- IG yozuvi: havola ochilishi "Загрузка…" da qotgan — mini app ochilish kadri yo'q; IG interfeysi ruscha; profil bo'sh (0 post, 1 obunachi) — reklama chiqarishdan oldin kontent joylash tavsiya.
