@@ -1,0 +1,200 @@
+{
+  "publicDir": "broll",
+  "bg": true,
+  "accent": "#3ecf8e",
+  "karaoke": true,
+  "subMode": "color",
+  "subBox": false,
+  "subBottom": 470,
+  "subSize": 52,
+  "scenes": [
+    {
+      "kind": "photo",
+      "image": "owner.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.1,
+        "ox": 38,
+        "oy": 64
+      },
+      "head": "Bozor pro",
+      "headAccent": 0,
+      "headSize": 110,
+      "device": {
+        "mask": "owner_screen.png",
+        "image": "app_home.png",
+        "quad": [
+          [
+            220,
+            966
+          ],
+          [
+            326,
+            945
+          ],
+          [
+            394,
+            1040
+          ],
+          [
+            304,
+            1091
+          ]
+        ],
+        "w": 360,
+        "h": 420,
+        "at": 0.7
+      }
+    },
+    {
+      "kind": "photo",
+      "image": "man.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.14,
+        "ox": 74,
+        "oy": 54
+      },
+      "head": "Onlayn\nbuyurtma",
+      "headAccent": 1,
+      "headSize": 96,
+      "device": {
+        "mask": "man_screen.png",
+        "image": "app_home.png",
+        "quad": [
+          [
+            535,
+            678
+          ],
+          [
+            595,
+            678
+          ],
+          [
+            596,
+            804
+          ],
+          [
+            535,
+            804
+          ]
+        ],
+        "w": 300,
+        "h": 630,
+        "at": 0.5
+      }
+    },
+    {
+      "kind": "screen",
+      "frame": "phone",
+      "src": "app.mp4",
+      "from": 0,
+      "rate": 1,
+      "chips": [
+        "Restoran",
+        "Xarita"
+      ]
+    },
+    {
+      "kind": "photo",
+      "image": "chef.jpg",
+      "kb": {
+        "from": 1.1,
+        "to": 1.0,
+        "ox": 50,
+        "oy": 70
+      },
+      "head": "Mazali taom",
+      "headAccent": 0,
+      "headSize": 100
+    },
+    {
+      "kind": "photo",
+      "image": "delivery.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.1,
+        "ox": 50,
+        "oy": 50
+      },
+      "head": "Yangi\nmijozlar",
+      "headAccent": 1,
+      "headSize": 96
+    },
+    {
+      "kind": "photo",
+      "image": "family.jpg",
+      "kb": {
+        "from": 1.08,
+        "to": 1.0,
+        "ox": 50,
+        "oy": 70
+      },
+      "head": "Birinchilardan\nboʻling!",
+      "headAccent": 1,
+      "headSize": 96
+    },
+    {
+      "kind": "screen",
+      "frame": "phone",
+      "src": "ig.mp4",
+      "from": 0,
+      "rate": 1,
+      "chips": [
+        "1 Instagram",
+        "2 Havola",
+        "3 Telegram"
+      ]
+    },
+    {
+      "kind": "photo",
+      "span": 2,
+      "image": "owner.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.08,
+        "ox": 40,
+        "oy": 60
+      },
+      "shadeTop": 0.0,
+      "cta": {
+        "brand": "BOZOR PRO",
+        "brandBg": "#0f6751",
+        "brandInk": "#ffffff",
+        "ink": "#04281d",
+        "tagline": "Zarafshon restoranlari\nbitta onlayn doʻkonda",
+        "big": "30 KUN",
+        "bigSub": "MUTLAQO TEKIN",
+        "phone": "93 316 97 13",
+        "phoneCue": 1
+      }
+    }
+  ],
+  "build": {
+    "name": "bozor-pro-instagram",
+    "format": "vertical",
+    "target_duration": 28,
+    "lead": 0.3,
+    "tail": 1.2,
+    "min_pause": 0.3,
+    "max_pause": 0.7,
+    "speed": 1.0,
+    "voice_lines": "voice/script_lines.txt",
+    "sub_lines": "voice/sub_lines.txt",
+    "xfade": 0.2,
+    "preroll": 0.2,
+    "sub_per_line": 26,
+    "sub_wrap": 24,
+    "sub_max_lines": 2,
+    "sub_balance": true,
+    "tts_guidance": 3.0
+  },
+  "fontBody": "Montserrat",
+  "fontDisplay": "Montserrat",
+  "bgColors": [
+    "#14604a",
+    "#0a2f25",
+    "#041510"
+  ],
+  "bgLine": "#7be0b3"
+}
