@@ -1,0 +1,2 @@
+- Rasmlar (5 ta, 9:16): buyurtmachi taqdim etgan (AI-generatsiya, 2026-12-05); manba va huquqlari buyurtmachida. Rasm ichidagi AI yozuvlar ("CAFE NAVOI", "...OVQATLANISH") haqiqiy brend emas.
+- Ovoz: VoiceStudio/OmniVoice (CC-BY-NC) — faqat demo. Musiqa: hali yo'q.

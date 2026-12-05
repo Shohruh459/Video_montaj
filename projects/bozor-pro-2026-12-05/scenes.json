@@ -1,0 +1,155 @@
+{
+  "publicDir": "broll",
+  "bg": true,
+  "accent": "#ff9a2e",
+  "karaoke": true,
+  "subMode": "color",
+  "subBox": false,
+  "subBottom": 470,
+  "subSize": 52,
+  "scenes": [
+    {
+      "kind": "photo",
+      "image": "owner.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.1,
+        "ox": 38,
+        "oy": 64
+      },
+      "head": "Bozor pro",
+      "headAccent": 0,
+      "headSize": 110,
+      "nosub": false,
+      "device": {
+        "mask": "owner_screen.png",
+        "quad": [
+          [
+            220,
+            966
+          ],
+          [
+            326,
+            945
+          ],
+          [
+            394,
+            1040
+          ],
+          [
+            304,
+            1091
+          ]
+        ],
+        "w": 360,
+        "h": 420,
+        "variant": "order",
+        "at": 0.9
+      }
+    },
+    {
+      "kind": "photo",
+      "image": "man.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.14,
+        "ox": 74,
+        "oy": 54
+      },
+      "head": "Onlayn\nbuyurtma",
+      "headSize": 96,
+      "headAccent": 1,
+      "device": {
+        "mask": "man_screen.png",
+        "quad": [
+          [
+            535,
+            678
+          ],
+          [
+            595,
+            678
+          ],
+          [
+            596,
+            804
+          ],
+          [
+            535,
+            804
+          ]
+        ],
+        "w": 300,
+        "h": 630,
+        "variant": "list",
+        "at": 0.5
+      }
+    },
+    {
+      "kind": "photo",
+      "image": "chef.jpg",
+      "kb": {
+        "from": 1.1,
+        "to": 1.0,
+        "ox": 50,
+        "oy": 70
+      },
+      "head": "Bitta\nonlayn doʻkon",
+      "headSize": 96,
+      "headAccent": 1
+    },
+    {
+      "kind": "photo",
+      "image": "delivery.jpg",
+      "kb": {
+        "from": 1.0,
+        "to": 1.1,
+        "ox": 50,
+        "oy": 50
+      },
+      "head": "Yangi\nmijozlar",
+      "headSize": 96,
+      "headAccent": 1
+    },
+    {
+      "kind": "photo",
+      "span": 2,
+      "image": "family.jpg",
+      "kb": {
+        "from": 1.08,
+        "to": 1.0,
+        "ox": 50,
+        "oy": 70
+      },
+      "cta": {
+        "brand": "Bozor pro",
+        "tagline": "Zarafshon restoranlari\nbitta onlayn doʻkonda",
+        "big": "30 KUN",
+        "bigSub": "MUTLAQO TEKIN",
+        "phone": "93 316 97 13",
+        "phoneCue": 1
+      },
+      "shadeTop": 0.0
+    }
+  ],
+  "build": {
+    "name": "bozor-pro",
+    "format": "vertical",
+    "target_duration": 26,
+    "lead": 0.3,
+    "tail": 1.2,
+    "min_pause": 0.3,
+    "max_pause": 0.7,
+    "speed": 1.0,
+    "voice_lines": "voice/script_lines.txt",
+    "sub_lines": "voice/sub_lines.txt",
+    "xfade": 0.2,
+    "preroll": 0.2,
+    "sub_per_line": 26,
+    "sub_wrap": 24,
+    "sub_max_lines": 2,
+    "sub_balance": true
+  },
+  "fontBody": "Montserrat",
+  "fontDisplay": "Montserrat"
+}

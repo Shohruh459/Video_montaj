@@ -441,6 +441,126 @@ const EndCardScene = ({s}) => {
   );
 };
 
+// ───────────── Rasm sahnasi (kino kamera harakati) + qurilma ekraniga ilova qo'yish ─────────────
+// s.image: broll/ ichidagi rasm. s.kb: {from,to,ox,oy} — zoom va o'q nuqtasi (%). s.head: tepadagi sarlavha.
+// s.device: {mask, quad:[[x,y]x4] (asl rasm 768 px koordinatalarida), w, h, variant, at} — qora ekranga ilova.
+// mask — ekran piksellarining alfa niqobi (qo'l/barmoq ekran ustini yopib turishi uchun).
+const homography = (q, w, h) => {
+  const src = [[0, 0], [w, 0], [w, h], [0, h]];
+  const A = [], B = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = q[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+  }
+  const n = 8;
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+    [A[i], A[p]] = [A[p], A[i]]; [B[i], B[p]] = [B[p], B[i]];
+    for (let r = i + 1; r < n; r++) {
+      const f = A[r][i] / A[i][i];
+      for (let c = i; c < n; c++) A[r][c] -= f * A[i][c];
+      B[r] -= f * B[i];
+    }
+  }
+  const x = Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) { let sum = B[i]; for (let c = i + 1; c < n; c++) sum -= A[i][c] * x[c]; x[i] = sum / A[i][i]; }
+  const [a, b, c, d, e, f, g, hh] = x;
+  return `matrix3d(${a},${d},0,${g}, ${b},${e},0,${hh}, 0,0,1,0, ${c},${f},0,1)`;
+};
+
+const AppUI = ({w, h, variant = 'list', t, accent}) => {
+  const rows = [['🍲', 'Milliy taomlar'], ['🍕', 'Pitsa'], ['🍔', 'Fast food'], ['🍰', 'Shirinliklar'], ['🥗', 'Salatlar']];
+  const bar = (
+    <div style={{height: 92, background: accent, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 22px 14px', color: '#2a1500'}}>
+      <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 36}}>Bozor pro</div>
+      <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 20}}>Zarafshon</div>
+    </div>);
+  return (
+    <div style={{width: w, height: h, background: '#fff8ef', borderRadius: 22, overflow: 'hidden', fontFamily: FONT}}>
+      {bar}
+      {variant === 'list' ? (
+        <div style={{padding: '16px 18px'}}>
+          <div style={{fontWeight: 800, fontSize: 24, color: '#3a2412', marginBottom: 12}}>Restoranlar bitta joyda</div>
+          {rows.map(([e, n], i) => {
+            const p = ease((t - (0.3 + i * 0.25)) / 0.35);
+            return (<div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, background: '#fff', borderRadius: 16, padding: '12px 16px', marginBottom: 12, boxShadow: '0 3px 10px rgba(80,40,0,.12)', opacity: p, transform: `translateX(${(1 - p) * 60}px)`}}>
+              <div style={{fontSize: 38}}>{e}</div>
+              <div style={{fontWeight: 700, fontSize: 25, color: '#3a2412'}}>{n}</div>
+            </div>);
+          })}
+        </div>
+      ) : (
+        <div style={{padding: '22px 22px'}}>
+          {[0, 1].map((i) => {
+            const p = ease((t - (0.4 + i * 0.7)) / 0.4);
+            return (<div key={i} style={{background: '#fff', borderRadius: 18, padding: '18px 20px', marginBottom: 16, boxShadow: '0 4px 14px rgba(80,40,0,.15)', borderLeft: `10px solid ${accent}`, opacity: p, transform: `scale(${0.9 + 0.1 * p})`}}>
+              <div style={{fontWeight: 800, fontSize: 28, color: '#3a2412'}}>Yangi buyurtma!</div>
+              <div style={{fontWeight: 600, fontSize: 21, color: '#7a5a3a', marginTop: 4}}>Bozor pro orqali</div>
+            </div>);
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const PhotoScene = ({s, dur}) => {
+  const ACCENT = useContext(AccentCtx);
+  const f = useCurrentFrame();
+  const t = f / 30;
+  const cues = s.cues || [];
+  const K = 1080 / 768, HGT = 1080 * 2064 / 1152, TOP = (1920 - HGT) / 2;
+  const kb = s.kb || {from: 1, to: 1.08, ox: 50, oy: 50};
+  const z = interpolate(f, [0, dur], [kb.from, kb.to], {easing: Easing.inOut(Easing.quad)});
+  const d = s.device;
+  const dp = d ? ease((t - (d.at ?? 0.6)) / 0.45) : 0;
+  const head = s.head ? ease((t - 0.25) / 0.5) : 0;
+  const c = s.cta;
+  const cp = c ? ease((t - 0.2) / 0.5) : 0;
+  const pp = c ? ease((t - (cues[c.phoneCue ?? 1]?.from ?? 2.5) + 0.15) / 0.45) : 0;
+  const q = d ? d.quad.map(([x, y]) => [x * K, y * K]) : null;
+  return (
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: TOP, width: 1080, height: HGT, transform: `scale(${z})`, transformOrigin: `${kb.ox}% ${kb.oy}%`}}>
+        <Img src={staticFile(s.image)} style={{width: 1080, height: HGT, display: 'block', filter: s.filter || 'saturate(1.08) contrast(1.04)'}} />
+        {d ? (
+          <div style={{position: 'absolute', inset: 0, opacity: dp, WebkitMaskImage: `url(${staticFile(d.mask)})`, WebkitMaskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat'}}>
+            <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: homography(q, d.w, d.h)}}>
+              <AppUI w={d.w} h={d.h} variant={d.variant} t={Math.max(0, t - (d.at ?? 0.6))} accent={d.accent || '#ff9a2e'} />
+            </div>
+          </div>
+        ) : null}
+      </div>
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(30,14,4,${s.shadeTop ?? 0.9}) 0%, rgba(30,14,4,${(s.shadeTop ?? 0.9) * 0.75}) 24%, rgba(30,14,4,0) 40%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)`}} />
+      {s.head ? (
+        <div style={{position: 'absolute', left: 60, right: 60, top: s.headTop ?? 250, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 36}px)`}}>
+          {s.head.split('\n').map((ln, i) => (
+            <div key={i} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: s.headSize || 86, lineHeight: 1.12, color: i === (s.headAccent ?? -1) ? ACCENT : '#fff', textShadow: '0 6px 28px rgba(0,0,0,.6)'}}>{ln}</div>
+          ))}
+        </div>
+      ) : null}
+      {c ? (
+        <>
+          <AbsoluteFill style={{background: 'rgba(25,10,0,.62)', opacity: cp}} />
+          <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', opacity: cp, transform: `translateY(${(1 - cp) * 30}px)`}}>
+            <div style={{display: 'inline-block', fontFamily: DISPLAY, fontWeight: 800, fontSize: 92, color: '#2a1500', background: ACCENT, padding: '10px 52px', borderRadius: 30, boxShadow: '0 14px 44px rgba(0,0,0,.5)'}}>{c.brand}</div>
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 44, color: '#fff', marginTop: 30, lineHeight: 1.25, whiteSpace: 'pre-line', textShadow: '0 4px 20px rgba(0,0,0,.7)'}}>{c.tagline}</div>
+          </div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 780, textAlign: 'center', opacity: ease((t - (cues[0]?.from ?? 0.3)) / 0.5), transform: `scale(${0.85 + 0.15 * ease((t - (cues[0]?.from ?? 0.3)) / 0.5)})`}}>
+            <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 150, lineHeight: 1, color: ACCENT, textShadow: '0 8px 36px rgba(0,0,0,.65)'}}>{c.big}</div>
+            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 64, color: '#fff', marginTop: 8, textShadow: '0 4px 20px rgba(0,0,0,.7)'}}>{c.bigSub}</div>
+          </div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', justifyContent: 'center', opacity: pp, transform: `scale(${0.85 + 0.15 * pp})`}}>
+            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 70, color: '#2a1500', background: ACCENT, padding: '16px 48px', borderRadius: 60, whiteSpace: 'nowrap', boxShadow: `0 12px 44px rgba(0,0,0,.5), 0 0 ${40 * pp}px ${ACCENT}88`}}>{c.phone}</div>
+          </div>
+        </>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titlePos, xfadeFrames, subBottom = 200, subSize = 38, karaoke = false, subMode = 'color', subBox = true, badge, bg = false, fontBody, fontDisplay}) => {
   const X = xfadeFrames ?? X_DEFAULT;
   let start = 0;
@@ -462,6 +582,7 @@ export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titl
               {s.kind === 'screen' && <ScreenScene s={s} />}
               {s.kind === 'roadmap' && <RoadmapScene s={s} />}
               {s.kind === 'endcard' && <EndCardScene s={s} />}
+              {s.kind === 'photo' && <PhotoScene s={s} dur={dur} />}
               {s.kind === 'title' && <Title text={brand} top={titlePos === 'top'} />}
               {s.kind === 'lower' && <Lower text={s.text} />}
               {s.kind === 'end' && (<><Title text={brand} top={titlePos === 'top'} /><Cta text={cta} /></>)}
