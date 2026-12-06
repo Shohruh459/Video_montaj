@@ -1,0 +1,130 @@
+{
+  "publicDir": "broll",
+  "bg": true,
+  "bgColors": [
+    "#0F6E56",
+    "#0A4A3B",
+    "#062b22"
+  ],
+  "bgLine": "#7be0b3",
+  "accent": "#F2C14E",
+  "karaoke": true,
+  "subMode": "color",
+  "subBox": false,
+  "subBottom": 345,
+  "subSize": 50,
+  "scenes": [
+    {
+      "kind": "photo",
+      "video": "pixabay_video_2339.mp4",
+      "from": 3,
+      "cx": 55,
+      "kb": {
+        "from": 1.0,
+        "to": 1.06,
+        "ox": 50,
+        "oy": 55
+      },
+      "head": "Restoran yuritish\noson emas",
+      "headAccent": 1,
+      "headSize": 84
+    },
+    {
+      "kind": "photo",
+      "video": "pixabay_video_141046.mp4",
+      "from": 1,
+      "cx": 42,
+      "kb": {
+        "from": 1.0,
+        "to": 1.06,
+        "ox": 50,
+        "oy": 55
+      },
+      "head": "Stol. Oshxona.\nHisob. Ombor.",
+      "headAccent": 1,
+      "headSize": 84
+    },
+    {
+      "kind": "placeholder",
+      "device": "phone",
+      "code": "S2-1",
+      "head": "Stol QR\nmenyusi",
+      "headAccent": 0,
+      "caption": "Stol QR menyusi"
+    },
+    {
+      "kind": "placeholder",
+      "device": "phone",
+      "code": "S3-1",
+      "head": "Afitsiant\ntelefonda",
+      "headAccent": 0,
+      "caption": "Afitsiant — telefonda"
+    },
+    {
+      "kind": "placeholder",
+      "device": "laptop",
+      "code": "S5-1",
+      "head": "Har taom\no'z joyiga",
+      "headAccent": 0,
+      "caption": "Buyurtma oshxonaga o'zi boradi"
+    },
+    {
+      "kind": "placeholder",
+      "device": "laptop",
+      "code": "S4-1",
+      "head": "Kassa",
+      "headAccent": 0,
+      "caption": "Kassa: hisob bir bosishda"
+    },
+    {
+      "kind": "placeholder",
+      "device": "laptop",
+      "code": "S7-1 / S9-1",
+      "head": "Ombor\nva hisobot",
+      "headAccent": 0,
+      "caption": "Ombor va hisobot"
+    },
+    {
+      "kind": "photo",
+      "video": "pixabay_video_88242.mp4",
+      "from": 0,
+      "cx": 62,
+      "kb": {
+        "from": 1.0,
+        "to": 1.05,
+        "ox": 50,
+        "oy": 55
+      },
+      "head": "Yetkazish va\nolib ketish",
+      "headAccent": 1,
+      "headSize": 84,
+      "filter": "none"
+    },
+    {
+      "kind": "brandcta",
+      "text": "30 kun tekin\nsinab ko'ring",
+      "address": "t.me/BozorProUzBot"
+    }
+  ],
+  "build": {
+    "name": "bozorpro-resto-V1",
+    "format": "vertical",
+    "target_duration": 40,
+    "lead": 0.3,
+    "tail": 0.8,
+    "min_pause": 0.35,
+    "max_pause": 0.7,
+    "speed": 1.0,
+    "tts_guidance": 3.0,
+    "voice_lines": "voice/script_lines.txt",
+    "sub_lines": "voice/sub_lines.txt",
+    "xfade": 0.2,
+    "preroll": 0.2,
+    "sub_per_line": 26,
+    "sub_wrap": 24,
+    "sub_max_lines": 2,
+    "sub_balance": true
+  },
+  "fontBody": "Montserrat",
+  "fontDisplay": "Montserrat"
+}

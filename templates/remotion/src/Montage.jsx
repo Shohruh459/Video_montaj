@@ -526,7 +526,7 @@ const PhotoScene = ({s, dur}) => {
       <div style={{position: 'absolute', left: 0, top: TOP, width: 1080, height: HGT, transform: `scale(${z})`, transformOrigin: `${kb.ox}% ${kb.oy}%`}}>
         {s.video ? (
           <OffthreadVideo src={staticFile(s.video)} muted startFrom={Math.round((s.from || 0) * 30)}
-            style={{width: 1080, height: HGT, display: 'block', objectFit: 'cover', filter: s.filter || 'saturate(1.1) contrast(1.05)'}} />
+            style={{width: 1080, height: HGT, display: 'block', objectFit: 'cover', objectPosition: `${s.cx ?? 50}% 50%`, filter: s.filter || 'saturate(1.1) contrast(1.05)'}} />
         ) : (
           <Img src={staticFile(s.image)} style={{width: 1080, height: HGT, display: 'block', filter: s.filter || 'saturate(1.08) contrast(1.04)'}} />
         )}
@@ -570,6 +570,62 @@ const PhotoScene = ({s, dur}) => {
   );
 };
 
+// ───────────── Zaglushka (material kutilmoqda) va brend yakuniy sahnasi (BozorPro seriyasi) ─────────────
+// kind:"placeholder": s.code ("S2-1"), s.head (tepada), s.caption (ramka ostida), s.device 'phone' | 'laptop'
+const PlaceholderScene = ({s}) => {
+  const ACCENT = useContext(AccentCtx);
+  const t = useT();
+  const enter = ease(t / 0.5);
+  const head = ease((t - 0.2) / 0.5);
+  const cap = ease((t - 0.7) / 0.5);
+  const inner = (
+    <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(45deg, #d5d9d7, #d5d9d7 24px, #cbd0cd 24px, #cbd0cd 48px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: FONT}}>
+      <div style={{fontWeight: 800, fontSize: s.device === 'laptop' ? 54 : 40, color: '#4a5450', letterSpacing: 1}}>SCREEN{'\n'}KUTILMOQDA</div>
+      <div style={{marginTop: 18, fontWeight: 800, fontSize: 34, color: '#66736E'}}>{s.code}</div>
+    </div>
+  );
+  return (
+    <>
+      {s.head ? (
+        <div style={{position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 30}px)`}}>
+          {s.head.split('\n').map((ln, i) => (<div key={i} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: s.headSize || 84, lineHeight: 1.12, color: i === (s.headAccent ?? -1) ? ACCENT : '#fff', textShadow: '0 6px 28px rgba(0,0,0,.5)', whiteSpace: 'pre-line'}}>{ln}</div>))}
+        </div>) : null}
+      {s.device === 'laptop' ? (
+        <div style={{position: 'absolute', left: 50, top: 640 + (1 - enter) * 60, width: 980, height: 560, opacity: enter, borderRadius: 26, background: '#0a0a0f', padding: 14, boxSizing: 'border-box', boxShadow: '0 30px 90px rgba(0,0,0,.6), 0 0 0 3px #2b2f45'}}>
+          <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 14, overflow: 'hidden'}}>{inner}</div>
+        </div>
+      ) : (
+        <div style={{position: 'absolute', left: 270, top: 470 + (1 - enter) * 80, width: 540, height: 780, opacity: enter, borderRadius: 74, background: '#0a0a0f', padding: 16, boxSizing: 'border-box', boxShadow: '0 34px 90px rgba(0,0,0,.65), 0 0 0 3px #2b2f45'}}>
+          <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 58, overflow: 'hidden'}}>{inner}</div>
+        </div>
+      )}
+      {s.caption ? (
+        <div style={{position: 'absolute', left: 40, right: 40, top: s.device === 'laptop' ? 1250 : 1290, textAlign: 'center', opacity: cap, transform: `scale(${0.9 + 0.1 * cap})`}}>
+          <span style={{display: 'inline-block', fontFamily: FONT, fontWeight: 800, fontSize: Math.min(64, Math.floor(940 / ((s.caption || '').length * 0.6 + 2))), color: '#04281d', background: ACCENT, padding: '10px 32px', borderRadius: 50, boxShadow: '0 10px 36px rgba(0,0,0,.4)', whiteSpace: 'nowrap'}}>{s.caption}</span>
+        </div>) : null}
+    </>
+  );
+};
+
+// kind:"brandcta": logo + «30 kun tekin sinab ko'ring» + manzil
+const BrandCtaScene = ({s}) => {
+  const ACCENT = useContext(AccentCtx);
+  const t = useT();
+  const a = ease(t / 0.5), b = ease((t - 0.5) / 0.5), c = ease((t - 1.0) / 0.5);
+  return (
+    <AbsoluteFill style={{alignItems: 'center', fontFamily: FONT}}>
+      <div style={{marginTop: 360, opacity: a, transform: `scale(${0.85 + 0.15 * a})`}}>
+        {s.logo ? (<div style={{background: '#fff', borderRadius: 40, padding: '24px 40px', boxShadow: '0 20px 60px rgba(0,0,0,.4)'}}><Img src={staticFile(s.logo)} style={{display: 'block', width: s.logoWidth || 560}} /></div>)
+          : (<div style={{width: 560, height: 220, borderRadius: 34, border: `5px dashed ${ACCENT}`, color: ACCENT, fontFamily: DISPLAY, fontWeight: 800, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>LOGOTIP OʻRNI</div>)}
+      </div>
+      <div style={{marginTop: 70, fontFamily: DISPLAY, fontWeight: 800, fontSize: 84, lineHeight: 1.12, color: '#fff', textAlign: 'center', opacity: b, transform: `translateY(${(1 - b) * 30}px)`, whiteSpace: 'pre-line'}}>{s.text || '30 kun tekin\nsinab koʻring'}</div>
+      <div style={{marginTop: 60, opacity: c, transform: `scale(${0.85 + 0.15 * c})`}}>
+        <div style={{fontWeight: 800, fontSize: 64, color: '#04281d', background: ACCENT, padding: '16px 48px', borderRadius: 60, whiteSpace: 'nowrap', boxShadow: `0 12px 44px rgba(0,0,0,.5), 0 0 ${40 * c}px ${ACCENT}88`}}>{s.address || 't.me/BozorProUzBot'}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titlePos, xfadeFrames, subBottom = 200, subSize = 38, karaoke = false, subMode = 'color', subBox = true, badge, bg = false, bgColors, bgLine, fontBody, fontDisplay}) => {
   const X = xfadeFrames ?? X_DEFAULT;
   let start = 0;
@@ -592,6 +648,8 @@ export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titl
               {s.kind === 'roadmap' && <RoadmapScene s={s} />}
               {s.kind === 'endcard' && <EndCardScene s={s} />}
               {s.kind === 'photo' && <PhotoScene s={s} dur={dur} />}
+              {s.kind === 'placeholder' && <PlaceholderScene s={s} />}
+              {s.kind === 'brandcta' && <BrandCtaScene s={s} />}
               {s.kind === 'title' && <Title text={brand} top={titlePos === 'top'} />}
               {s.kind === 'lower' && <Lower text={s.text} />}
               {s.kind === 'end' && (<><Title text={brand} top={titlePos === 'top'} /><Cta text={cta} /></>)}

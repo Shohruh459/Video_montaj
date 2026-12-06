@@ -218,3 +218,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Pixabay kaliti muhitda (`PIXABAY_API_KEY`, domenlar ochiq). Yuklash 429 (CDN limit) beradi — skriptni 60 s oralatib qayta urinish ishladi (UA/referer bilan aylanib o'tish MUMKIN EMAS, auto-mode rad etdi).
 - Hook: `pixabay_video_316572.mp4` (pitsa, BrunoBaly) → `PhotoScene` `video` maydoni; yangi birinchi ovoz qatori "Restoran egasi, bir daqiqa to'xtang!" + "TO'XTANG!" sarlavha. Jami 37.1 s, qc toza. Boshqa nomzodlar (225422 olov, 160868 piyoz, 219083 guruch-AI) yuklangan, ishlatilmagan.
 - Pixabay'da vertikal videolar ko'p "ai generated" teg bilan — tanlashda ayt.
+
+## BozorPro restoran seriyasi (2026-12-06)
+- Spec: `projects/bozorpro-resto-seriya/PROMO_VIDEO_AGENT_PROMPT.md`; materiallar roʻyxati: `MATERIALLAR.md`.
+- Montage.jsx: yangi `placeholder` (SCREEN KUTILMOQDA) va `brandcta` sahnalari.
+- V1: `projects/bozorpro-resto-V1-2026-12-06` — draft (26.5 s, 540x960) tayyor; screen yozuvlari va logo kutilmoqda. Keyingi: V2, V4, V6, V3, V9, V10, V5, V7, V8, V11.
