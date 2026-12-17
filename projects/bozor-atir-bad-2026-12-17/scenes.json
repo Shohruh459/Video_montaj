@@ -1,0 +1,137 @@
+{
+  "publicDir": "broll",
+  "bg": true,
+  "bgColors": [
+    "#0F6E56",
+    "#0A4A3B",
+    "#062b22"
+  ],
+  "bgLine": "#7be0b3",
+  "accent": "#F2C14E",
+  "karaoke": true,
+  "subMode": "color",
+  "subBox": false,
+  "subBottom": 345,
+  "subSize": 50,
+  "scenes": [
+    {
+      "kind": "photo",
+      "video": "pixabay_video_257927.mp4",
+      "from": 1,
+      "cx": 62,
+      "kb": {
+        "from": 1.0,
+        "to": 1.07,
+        "ox": 60,
+        "oy": 50
+      },
+      "head": "Atir yoki\nvitamin?",
+      "headAccent": 1,
+      "headSize": 96,
+      "filter": "saturate(1.1) contrast(1.08)"
+    },
+    {
+      "kind": "photo",
+      "video": "pixabay_video_40948.mp4",
+      "from": 2,
+      "cx": 50,
+      "kb": {
+        "from": 1.0,
+        "to": 1.06,
+        "ox": 50,
+        "oy": 50
+      },
+      "head": "Doʻkoningiz telefonda\nham ochiq",
+      "headAccent": 1,
+      "headSize": 76,
+      "filter": "saturate(1.1)"
+    },
+    {
+      "kind": "ui",
+      "ui": "catalog",
+      "device": "phone",
+      "head": "Telegramdagi\nonlayn doʻkon",
+      "headAccent": 0,
+      "caption": "Ilova yuklash shart emas"
+    },
+    {
+      "kind": "ui",
+      "ui": "variants",
+      "device": "phone",
+      "head": "Turi va hajmi —\nmijoz tanlaydi",
+      "headAccent": 0,
+      "headSize": 76,
+      "caption": "Atir: turi va hajmi"
+    },
+    {
+      "kind": "ui",
+      "ui": "kassa",
+      "device": "laptop",
+      "head": "Doʻkonda —\nKassa",
+      "headAccent": 0,
+      "caption": "Naqd · Terminal · Click · Payme · Qarz"
+    },
+    {
+      "kind": "ui",
+      "ui": "stock",
+      "device": "card",
+      "head": "Onlayn + oflayn:\nbitta qoldiq",
+      "headAccent": 0,
+      "headSize": 76,
+      "caption": "Ikki kanal — bitta ombor"
+    },
+    {
+      "kind": "ui",
+      "ui": "batches",
+      "device": "phone",
+      "head": "Yaroqlilik muddati\nnazoratda",
+      "headAccent": 0,
+      "headSize": 76,
+      "caption": "Partiya boʻyicha kuzatuv"
+    },
+    {
+      "kind": "ui",
+      "ui": "notify",
+      "device": "phone",
+      "head": "Telegramga\nxabar keladi",
+      "headAccent": 0,
+      "caption": "Yangi buyurtma · Zaxira kam"
+    },
+    {
+      "kind": "ui",
+      "ui": "reports",
+      "device": "laptop",
+      "head": "Hisobot va\nqarz daftari",
+      "headAccent": 0,
+      "caption": "Foyda va qarzdorlar"
+    },
+    {
+      "kind": "brandcta",
+      "text": "30 kun tekin\nsinab koʻring",
+      "address": "t.me/BozorProUzBot",
+      "logo": "bozorpro-icon.png",
+      "logoWidth": 300
+    }
+  ],
+  "build": {
+    "name": "bozorpro-atir-bad",
+    "format": "vertical",
+    "target_duration": 60,
+    "lead": 0.3,
+    "tail": 0.8,
+    "min_pause": 0.35,
+    "max_pause": 0.7,
+    "speed": 1.0,
+    "tts_guidance": 3.0,
+    "voice_lines": "voice/script_lines.txt",
+    "sub_lines": "voice/sub_lines.txt",
+    "xfade": 0.2,
+    "preroll": 0.2,
+    "sub_per_line": 26,
+    "sub_wrap": 24,
+    "sub_max_lines": 3,
+    "sub_balance": true
+  },
+  "fontBody": "Montserrat",
+  "fontDisplay": "Montserrat"
+}

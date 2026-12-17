@@ -1,6 +1,7 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import {AbsoluteFill, Sequence, OffthreadVideo, Img, staticFile, useCurrentFrame, useVideoConfig,
   interpolate, spring, Easing, delayRender, continueRender} from 'remotion';
+import {UiScreen} from './UiMock';
 // Ixtiyoriy shriftlar (OFL, npm: @fontsource): scenes.json da "fontBody"/"fontDisplay" bilan yoqiladi. Standart — Noto Sans.
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
@@ -607,6 +608,35 @@ const PlaceholderScene = ({s}) => {
   );
 };
 
+// kind:"ui": ilova ekrani animatsiyasi. s.ui: catalog|variants|kassa|stock|batches|notify|reports; s.device: phone|laptop|card
+const UiScene = ({s}) => {
+  const ACCENT = useContext(AccentCtx);
+  const t = useT();
+  const enter = ease(t / 0.5), head = ease((t - 0.2) / 0.5), cap = ease((t - 0.7) / 0.5);
+  const ui = <UiScreen type={s.ui} t={Math.max(0, t - 0.5)} />;
+  const inner = s.device === 'laptop' ? <div style={{width: 762, height: 425, zoom: 1.25}}>{ui}</div> : ui;
+  const frame = s.device === 'laptop'
+    ? {left: 50, top: 610 + (1 - enter) * 60, width: 980, height: 560, radius: 26, pad: 14, r2: 14, sc: 1.06}
+    : s.device === 'card'
+      ? {left: 70, top: 600 + (1 - enter) * 60, width: 940, height: 700, radius: 40, pad: 0, r2: 40, sc: 1.04}
+      : {left: 270, top: 450 + (1 - enter) * 80, width: 540, height: 780, radius: 74, pad: 16, r2: 58, sc: 1.15};
+  return (
+    <>
+      {s.head ? (
+        <div style={{position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 30}px)`}}>
+          {s.head.split('\n').map((ln, i) => (<div key={i} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: s.headSize || 84, lineHeight: 1.12, color: i === (s.headAccent ?? -1) ? ACCENT : '#fff', textShadow: '0 6px 28px rgba(0,0,0,.5)'}}>{ln}</div>))}
+        </div>) : null}
+      <div style={{position: 'absolute', left: frame.left, top: frame.top, width: frame.width, height: frame.height, opacity: enter, borderRadius: frame.radius, background: '#0a0a0f', padding: frame.pad, boxSizing: 'border-box', transform: `scale(${frame.sc})`, transformOrigin: '50% 0', boxShadow: '0 30px 90px rgba(0,0,0,.6), 0 0 0 3px #2b2f45'}}>
+        <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: frame.r2, overflow: 'hidden'}}>{inner}</div>
+      </div>
+      {s.caption ? (
+        <div style={{position: 'absolute', left: 40, right: 40, top: s.device === 'laptop' ? 1240 : s.device === 'card' ? 1360 : 1385, textAlign: 'center', opacity: cap, transform: `scale(${0.9 + 0.1 * cap})`}}>
+          <span style={{display: 'inline-block', fontFamily: FONT, fontWeight: 800, fontSize: Math.min(60, Math.floor(940 / ((s.caption || '').length * 0.6 + 2))), color: '#04281d', background: ACCENT, padding: '10px 32px', borderRadius: 50, boxShadow: '0 10px 36px rgba(0,0,0,.4)', whiteSpace: 'nowrap'}}>{s.caption}</span>
+        </div>) : null}
+    </>
+  );
+};
+
 // kind:"brandcta": logo + «30 kun tekin sinab ko'ring» + manzil
 const BrandCtaScene = ({s}) => {
   const ACCENT = useContext(AccentCtx);
@@ -650,6 +680,7 @@ export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titl
               {s.kind === 'photo' && <PhotoScene s={s} dur={dur} />}
               {s.kind === 'placeholder' && <PlaceholderScene s={s} />}
               {s.kind === 'brandcta' && <BrandCtaScene s={s} />}
+              {s.kind === 'ui' && <UiScene s={s} />}
               {s.kind === 'title' && <Title text={brand} top={titlePos === 'top'} />}
               {s.kind === 'lower' && <Lower text={s.text} />}
               {s.kind === 'end' && (<><Title text={brand} top={titlePos === 'top'} /><Cta text={cta} /></>)}

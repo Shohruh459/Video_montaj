@@ -223,3 +223,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Spec: `projects/bozorpro-resto-seriya/PROMO_VIDEO_AGENT_PROMPT.md`; materiallar roʻyxati: `MATERIALLAR.md`.
 - Montage.jsx: yangi `placeholder` (SCREEN KUTILMOQDA) va `brandcta` sahnalari.
 - V1: `projects/bozorpro-resto-V1-2026-12-06` — draft (26.5 s, 540x960) tayyor; screen yozuvlari va logo kutilmoqda. Keyingi: V2, V4, V6, V3, V9, V10, V5, V7, V8, V11.
+
+## BozorPro — atir/BAD taqdimot videosi (2026-12-17)
+- `projects/bozor-atir-bad-2026-12-17` (10 sahna, ~40 s, 9:16). Yangi sahna turi `ui` (`templates/remotion/src/UiMock.jsx`): catalog, variants, kassa, stock, batches, notify, reports — ilova yozuvlari/ranglari Bozor repo kodidan, ma'lumot NAMUNA.
+- Bozor repo (`/home/user/bozor`) faqat o'qildi — o'zgartirilmaydi (foydalanuvchi qat'iy qoidasi). Logo: repo'dagi ilova ikonkasi nusxasi (`broll/bozorpro-icon.png`).
+- Videoga kiritilmaganlar (kodda yo'q): Reels, obunachilarga xabar, chekdagi QR.
