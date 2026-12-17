@@ -1,0 +1,212 @@
+{
+  "publicDir": "broll",
+  "bg": true,
+  "bgColors": [
+    "#0F6E56",
+    "#0A4A3B",
+    "#062b22"
+  ],
+  "bgLine": "#7be0b3",
+  "accent": "#F2C14E",
+  "karaoke": true,
+  "subMode": "color",
+  "subBox": false,
+  "subBottom": 345,
+  "subSize": 50,
+  "scenes": [
+    {
+      "kind": "reel",
+      "shots": [
+        {
+          "src": "pixabay_video_30703.mp4",
+          "from": 1,
+          "w": 1,
+          "kb": {
+            "from": 1.0,
+            "to": 1.16,
+            "ox": 50,
+            "oy": 60
+          }
+        },
+        {
+          "src": "pixabay_video_209895.mp4",
+          "from": 5,
+          "w": 1,
+          "kb": {
+            "from": 1.18,
+            "to": 1.0,
+            "ox": 60,
+            "oy": 50
+          },
+          "cx": 60
+        },
+        {
+          "src": "pixabay_video_198255.mp4",
+          "from": 13.6,
+          "w": 1,
+          "kb": {
+            "from": 1.0,
+            "to": 1.14,
+            "ox": 55,
+            "oy": 45
+          },
+          "cx": 58
+        }
+      ],
+      "pops": [
+        {
+          "t": 0.1,
+          "until": 0.95,
+          "text": "Doʻkoningiz",
+          "size": 140,
+          "y": 760
+        },
+        {
+          "t": 0.95,
+          "until": 1.8,
+          "text": "kechasi ham",
+          "size": 140,
+          "y": 760,
+          "color": "accent",
+          "rot": -3
+        },
+        {
+          "t": 1.8,
+          "text": "ochiq boʻlsa?",
+          "size": 120,
+          "y": 760,
+          "bg": "#F2C14E",
+          "rot": 2
+        }
+      ]
+    },
+    {
+      "kind": "reel",
+      "trans": "whip",
+      "shots": [
+        {
+          "src": "pixabay_video_198255.mp4",
+          "from": 14.6,
+          "w": 1.2,
+          "kb": {
+            "from": 1.0,
+            "to": 1.2,
+            "ox": 58,
+            "oy": 40
+          },
+          "cx": 58
+        },
+        {
+          "src": "pixabay_video_202987.mp4",
+          "from": 1,
+          "w": 1,
+          "kb": {
+            "from": 1.2,
+            "to": 1.0,
+            "ox": 50,
+            "oy": 50
+          },
+          "cx": 50
+        }
+      ],
+      "pops": [
+        {
+          "t": 0.25,
+          "text": "Telegram",
+          "size": 150,
+          "y": 1000,
+          "bg": "#2AABEE",
+          "ink": "#fff",
+          "rot": -3
+        }
+      ]
+    },
+    {
+      "kind": "ui",
+      "trans": "zoom",
+      "ui": "shop",
+      "device": "phone",
+      "head": "Mijoz oʻzi\ntanlaydi",
+      "headAccent": 0,
+      "caption": "Rasm · Oʻlcham · Buyurtma"
+    },
+    {
+      "kind": "ui",
+      "trans": "whip",
+      "ui": "notifyshop",
+      "device": "phone",
+      "head": "Sizga —\nTelegramga xabar",
+      "headAccent": 0,
+      "headSize": 78,
+      "caption": "Yangi buyurtma · Zaxira kam"
+    },
+    {
+      "kind": "ui",
+      "trans": "zoom",
+      "ui": "kassashop",
+      "device": "laptop",
+      "head": "Doʻkonda —\nKassa",
+      "headAccent": 0,
+      "caption": "Naqd · Terminal · Click · Payme · Qarz"
+    },
+    {
+      "kind": "ui",
+      "trans": "flash",
+      "ui": "stockone",
+      "device": "card",
+      "head": "Bitta qoldiq",
+      "headAccent": 0,
+      "headSize": 96,
+      "caption": "Onlayn ham, doʻkonda ham",
+      "boom": 2.1
+    },
+    {
+      "kind": "benefits",
+      "trans": "whip",
+      "buyer": [
+        "Uyidan turib tanlaydi",
+        "Istalgan vaqtda buyurtma",
+        "Yetkazish yoki olib ketish"
+      ],
+      "seller": [
+        "Telegram orqali yangi mijoz",
+        "Qoldiq va hisob xatosiz",
+        "Foyda va qarz bir joyda"
+      ],
+      "gap": 4.4
+    },
+    {
+      "kind": "brandcta",
+      "trans": "zoom",
+      "logo": "bozorpro-icon.png",
+      "logoWidth": 300,
+      "text": "30 kun tekin\nsinab koʻring",
+      "address": "t.me/BozorProUzBot"
+    }
+  ],
+  "build": {
+    "name": "bozorpro-kiyim-reel",
+    "format": "vertical",
+    "target_duration": 45,
+    "lead": 0.3,
+    "tail": 0.9,
+    "min_pause": 0.3,
+    "max_pause": 0.6,
+    "speed": 1.0,
+    "tts_guidance": 3.0,
+    "voice_lines": "voice/script_lines.txt",
+    "sub_lines": "voice/sub_lines.txt",
+    "xfade": 0.3,
+    "preroll": 0.2,
+    "music": "synth",
+    "bpm": 112,
+    "sfx": true,
+    "sfx_db": -9,
+    "sub_per_line": 26,
+    "sub_wrap": 24,
+    "sub_max_lines": 3,
+    "sub_balance": true
+  },
+  "fontBody": "Montserrat",
+  "fontDisplay": "Montserrat"
+}

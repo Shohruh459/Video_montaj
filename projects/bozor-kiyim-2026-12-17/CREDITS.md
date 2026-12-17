@@ -1,0 +1,18 @@
+# CREDITS
+
+- pixabay_image_428614.jpg — Pixabay #428614, muallif: jarmoluk, https://pixabay.com/photos/jeans-pants-denim-denim-pants-blue-428614/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_4792225.jpg — Pixabay #4792225, muallif: Engin_Akyurt, https://pixabay.com/photos/jacket-mont-woman-clothes-girl-4792225/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_6115105.jpg — Pixabay #6115105, muallif: chentusoul, https://pixabay.com/photos/woman-model-dress-elegant-female-6115105/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_7112133.jpg — Pixabay #7112133, muallif: BiancaVanDijk, https://pixabay.com/illustrations/clothing-t-shirts-colorful-clothes-7112133/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_371625.jpg — Pixabay #371625, muallif: stux, https://pixabay.com/photos/running-shoe-shoe-brooks-371625/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_958805.jpg — Pixabay #958805, muallif: WebDonut, https://pixabay.com/photos/hipster-ecommerce-shop-fashion-958805/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_4367577.jpg — Pixabay #4367577, muallif: analogicus, https://pixabay.com/photos/t-shirt-to-buy-sales-booth-casual-4367577/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_image_2564660.jpg — Pixabay #2564660, muallif: StockSnap, https://pixabay.com/photos/woman-brunette-denim-jacket-fashion-2564660/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_209895.mp4 — Pixabay #209895, muallif: u_cwvh7z8hbn, https://pixabay.com/videos/id-209895/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_30703.mp4 — Pixabay #30703, muallif: iha31, https://pixabay.com/videos/id-30703/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_163117.mp4 — Pixabay #163117, muallif: livesmart, https://pixabay.com/videos/id-163117/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_198255.mp4 — Pixabay #198255, muallif: u_t6vwzwrydh, https://pixabay.com/videos/id-198255/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_202987.mp4 — Pixabay #202987, muallif: Natures_Embrace, https://pixabay.com/videos/id-202987/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_132482.mp4 — Pixabay #132482, muallif: PANJTANPAK_GRAPHICS05, https://pixabay.com/videos/id-132482/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_227570.mp4 — Pixabay #227570, muallif: belalhossainseo, https://pixabay.com/videos/id-227570/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17
+- pixabay_video_1006.mp4 — Pixabay #1006, muallif: Coverr-Free-Footage, https://pixabay.com/videos/id-1006/, litsenziya: Pixabay Content License (https://pixabay.com/service/license-summary/), yuklandi: 2026-12-17

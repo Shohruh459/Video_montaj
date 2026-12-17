@@ -228,3 +228,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - `projects/bozor-atir-bad-2026-12-17` (10 sahna, ~40 s, 9:16). Yangi sahna turi `ui` (`templates/remotion/src/UiMock.jsx`): catalog, variants, kassa, stock, batches, notify, reports — ilova yozuvlari/ranglari Bozor repo kodidan, ma'lumot NAMUNA.
 - Bozor repo (`/home/user/bozor`) faqat o'qildi — o'zgartirilmaydi (foydalanuvchi qat'iy qoidasi). Logo: repo'dagi ilova ikonkasi nusxasi (`broll/bozorpro-icon.png`).
 - Videoga kiritilmaganlar (kodda yo'q): Reels, obunachilarga xabar, chekdagi QR.
+
+## BozorPro Reels (kiyim do'koni) — 2026-12-17
+- `projects/bozor-kiyim-2026-12-17`: 8 sahna, 34 s. Yangi: `reel` (ko'p kadrli tez kesish + `pops` kinetik yozuv), `benefits`, `ui` 3D kirish, o'tishlar (`trans`: whip/zoom/flash/up), UiMock: shop/stockone/kassashop/notifyshop.
+- `scripts/synth_bed.py` — original musiqa va SFX; make_video build: `"music":"synth"`, `"sfx":true`.
+- Voice backend ish oxirida to'xtatiladi (bash scripts/start_voice.sh bilan qayta yoqiladi).

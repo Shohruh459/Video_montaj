@@ -174,6 +174,12 @@ def steadiest_start(path, length):
     return min(range(0, len(sec) - L), key=lambda s0: st.pstdev(sec[s0:s0 + L]) + (3 if sec[s0] < -40 else 0))
 
 
+sys.path.insert(0, str(ROOT / "scripts"))
+if b.get("music") == "synth":  # original sintez musiqa (litsenziya muammosi yo'q)
+    import synth_bed
+    _mp = out / "music_synth.wav"
+    synth_bed.save(str(_mp), synth_bed.music(total + 1, b.get("bpm", 112)))
+    b["music"] = str(_mp)
 if b.get("music"):
     # Musiqa: pauzadagi daraja = ovoz − music_pause_db (12); nutq paytida yana −music_duck_db (8) → ovozdan ≈ −20 dB (qoida: −18…−22).
     # Ducking ovoz qatorlari vaqti bo'yicha, silliq (0.3 s) o'tish bilan — deterministik.
@@ -200,7 +206,26 @@ if b.get("music"):
           f"[v][md]amix=inputs=2:normalize=0:duration=first[mx]")
 else:
     fc = f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur={total:.3f}[mx]"
-fc += f";[mx]atrim=0:{total:.3f},highpass=f=70,afade=t=in:d=0.02,afade=t=out:st={total-0.4:.3f}:d=0.4[pre]"
+_last = "mx"
+if b.get("sfx"):  # kesishlarda whoosh, pops'da pop, "boom" maydonli sahnalarda zarba (original sintez)
+    import synth_bed
+    _wh = [round(x, 3) for x in t0[1:]]
+    _pp, _bm = [], []
+    for _i, _s in enumerate(res["scenes"]):
+        _st = t0[min(_i, len(t0) - 1)] if _i < len(t0) else 0
+        for _p in _s.get("pops", []):
+            _pp.append(round(_st + _p.get("t", 0), 3))
+        if _s.get("boom") is not None:
+            _bm.append(round(_st + _s["boom"], 3))
+    _sx = out / "sfx_synth.wav"
+    synth_bed.save(str(_sx), synth_bed.sfx(total, _wh, _pp, _bm))
+    inputs += ["-i", str(_sx)]
+    _ix = len([x for x in inputs if x == "-i"]) - 1
+    _g = b.get("sfx_db", -9)
+    v_i2, s_i = lufs(out / "voice_final.wav"), lufs(_sx)
+    fc += f";[{_ix}:a]volume={v_i2 + _g - s_i:.2f}dB[sx];[mx][sx]amix=inputs=2:normalize=0:duration=first[mx2]"
+    _last = "mx2"
+fc += f";[{_last}]atrim=0:{total:.3f},highpass=f=70,afade=t=in:d=0.02,afade=t=out:st={total-0.4:.3f}:d=0.4[pre]"
 sh(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[pre]", "-ar", "48000", "-ac", "2", str(out / "audio_pre.wav")])
 meas = subprocess.run(["ffmpeg", "-nostats", "-i", str(out / "audio_pre.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                       capture_output=True, text=True).stderr

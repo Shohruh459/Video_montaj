@@ -28,10 +28,20 @@ const useIn = (delay = 0, damping = 18) => {
   return spring({frame: f - delay, fps, config: {damping, stiffness: 110}});
 };
 
-const FadeEdges = ({children, dur, x}) => {
+const FadeEdges = ({children, dur, x, trans = 'fade'}) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [0, x, dur - x, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
+  const e = 1 - Math.pow(1 - Math.min(1, f / Math.max(1, x)), 3);
+  let st = {opacity: o};
+  if (trans === 'whip') st = {opacity: Math.min(1, f / (x * 0.4)) * (f > dur - x ? o : 1), transform: `translateX(${(1 - e) * 1080}px)`, filter: `blur(${(1 - e) * 22}px)`};
+  else if (trans === 'zoom') st = {opacity: Math.min(1, f / (x * 0.6)) * (f > dur - x ? o : 1), transform: `scale(${1 + (1 - e) * 0.55})`, filter: `blur(${(1 - e) * 14}px)`};
+  else if (trans === 'up') st = {opacity: Math.min(1, f / (x * 0.5)) * (f > dur - x ? o : 1), transform: `translateY(${(1 - e) * 1200}px)`, filter: `blur(${(1 - e) * 16}px)`};
+  return (
+    <AbsoluteFill style={st}>
+      {children}
+      {trans === 'flash' ? <AbsoluteFill style={{background: '#fff', opacity: Math.max(0, 0.85 * (1 - f / (x * 1.2)))}} /> : null}
+    </AbsoluteFill>
+  );
 };
 
 const Clip = ({src, from, dur, cx = 0.5, dim = 0, filt, zoom = 0.08, zoomOut = false}) => {
@@ -622,17 +632,99 @@ const UiScene = ({s}) => {
       : {left: 270, top: 450 + (1 - enter) * 80, width: 540, height: 780, radius: 74, pad: 16, r2: 58, sc: 1.15};
   return (
     <>
+      <div style={{position: 'absolute', left: 90, right: 90, top: 560, height: 700, borderRadius: 400, background: `radial-gradient(closest-side, ${ACCENT}55, transparent)`, opacity: enter * 0.8, filter: 'blur(30px)'}} />
       {s.head ? (
-        <div style={{position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 30}px)`}}>
+        <div style={{position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 30}px) scale(${0.9 + 0.1 * head})`}}>
           {s.head.split('\n').map((ln, i) => (<div key={i} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: s.headSize || 84, lineHeight: 1.12, color: i === (s.headAccent ?? -1) ? ACCENT : '#fff', textShadow: '0 6px 28px rgba(0,0,0,.5)'}}>{ln}</div>))}
         </div>) : null}
-      <div style={{position: 'absolute', left: frame.left, top: frame.top, width: frame.width, height: frame.height, opacity: enter, borderRadius: frame.radius, background: '#0a0a0f', padding: frame.pad, boxSizing: 'border-box', transform: `scale(${frame.sc})`, transformOrigin: '50% 0', boxShadow: '0 30px 90px rgba(0,0,0,.6), 0 0 0 3px #2b2f45'}}>
+      <div style={{position: 'absolute', left: frame.left, top: frame.top, width: frame.width, height: frame.height, opacity: enter, borderRadius: frame.radius, background: '#0a0a0f', padding: frame.pad, boxSizing: 'border-box', transform: `perspective(1800px) translateY(${Math.sin(t * 1.5) * 7}px) rotateY(${(1 - enter) * -38}deg) rotateX(${(1 - enter) * 14}deg) scale(${frame.sc * (0.94 + 0.06 * enter) * (1 + 0.012 * t)})`, transformOrigin: '50% 0', boxShadow: '0 30px 90px rgba(0,0,0,.6), 0 0 0 3px #2b2f45'}}>
         <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: frame.r2, overflow: 'hidden'}}>{inner}</div>
       </div>
       {s.caption ? (
         <div style={{position: 'absolute', left: 40, right: 40, top: s.device === 'laptop' ? 1240 : s.device === 'card' ? 1360 : 1385, textAlign: 'center', opacity: cap, transform: `scale(${0.9 + 0.1 * cap})`}}>
           <span style={{display: 'inline-block', fontFamily: FONT, fontWeight: 800, fontSize: Math.min(60, Math.floor(940 / ((s.caption || '').length * 0.6 + 2))), color: '#04281d', background: ACCENT, padding: '10px 32px', borderRadius: 50, boxShadow: '0 10px 36px rgba(0,0,0,.4)', whiteSpace: 'nowrap'}}>{s.caption}</span>
         </div>) : null}
+      <Pops pops={s.pops} />
+    </>
+  );
+};
+
+// ───────────── Reels uslubi: tez kesishli ko'p kadr, kinetik yozuv ─────────────
+// s.pops: [{t, until, text, size, color:'accent'|'white'|'#hex', y, rot, bg, ink}]
+const Pops = ({pops = []}) => {
+  const ACCENT = useContext(AccentCtx);
+  const f = useCurrentFrame();
+  const t = f / 30;
+  return pops.map((p, i) => {
+    if (t < p.t || t > (p.until ?? 1e9)) return null;
+    const sc = spring({frame: f - Math.round(p.t * 30), fps: 30, config: {damping: 9, stiffness: 150, mass: 0.55}});
+    const out = p.until ? Math.min(1, (p.until - t) / 0.12) : 1;
+    const col = p.color === 'accent' ? ACCENT : (p.color || '#fff');
+    return (
+      <div key={i} style={{position: 'absolute', left: 0, right: 0, top: p.y ?? 800, textAlign: 'center', opacity: out, transform: `rotate(${p.rot || 0}deg) scale(${(0.3 + 0.7 * sc) * (0.9 + 0.1 * out)})`}}>
+        <span style={{display: 'inline-block', fontFamily: DISPLAY, fontWeight: 800, fontSize: p.size ?? 130, lineHeight: 1.05, whiteSpace: 'pre-line', color: p.bg ? (p.ink || '#04281d') : col,
+          background: p.bg || 'none', padding: p.bg ? '12px 44px' : 0, borderRadius: 30, textShadow: p.bg ? 'none' : '0 8px 34px rgba(0,0,0,.65)', boxShadow: p.bg ? '0 14px 44px rgba(0,0,0,.5)' : 'none'}}>{p.text}</span>
+      </div>
+    );
+  });
+};
+
+const ShotBg = ({sh, dur}) => {
+  const f = useCurrentFrame();
+  const kb = sh.kb || {from: 1.0, to: 1.12, ox: 50, oy: 50};
+  const z = interpolate(f, [0, dur], [kb.from, kb.to], {easing: Easing.out(Easing.quad)}) * (1 + 0.1 * Math.exp(-f / 4));
+  const st = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${sh.cx ?? 50}% ${sh.cy ?? 50}%`, filter: sh.filter || 'saturate(1.15) contrast(1.06)'};
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${z}) rotate(${(sh.rot || 0) * (f / Math.max(1, dur))}deg)`, transformOrigin: `${kb.ox}% ${kb.oy}%`}}>
+        {sh.src.match(/\.(jpe?g|png|webp)$/i)
+          ? <Img src={staticFile(sh.src)} style={st} />
+          : <OffthreadVideo src={staticFile(sh.src)} muted startFrom={Math.round((sh.from || 0) * 30)} style={st} />}
+      </div>
+      <AbsoluteFill style={{background: `rgba(255,255,255,${0.55 * Math.exp(-f / 2.5)})`}} />
+    </AbsoluteFill>
+  );
+};
+
+const ReelScene = ({s, dur}) => {
+  const ACCENT = useContext(AccentCtx);
+  const f = useCurrentFrame();
+  const sh = s.shots, tw = sh.reduce((a, b) => a + (b.w || 1), 0);
+  let acc = 0;
+  const seq = sh.map((x) => { const a = Math.round(acc / tw * dur); acc += (x.w || 1); const b = Math.round(acc / tw * dur); return {x, a, d: b - a}; });
+  const t = f / 30;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      {seq.map((q, i) => (<Sequence key={i} from={q.a} durationInFrames={q.d}><ShotBg sh={q.x} dur={q.d} /></Sequence>))}
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 20%, rgba(255,170,60,.28), rgba(255,170,60,0) 55%)', mixBlendMode: 'screen', transform: `translateX(${Math.sin(t * 0.9) * 120}px)`}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(4,24,18,${s.shadeTop ?? 0.75}) 0%, rgba(4,24,18,0) 34%, rgba(0,0,0,0) 58%, rgba(0,0,0,.7) 100%)`}} />
+      <AbsoluteFill style={{boxShadow: 'inset 0 0 220px rgba(0,0,0,.55)'}} />
+      <Pops pops={s.pops} />
+    </AbsoluteFill>
+  );
+};
+
+// kind:"benefits": ikki karta (Xaridorga / Sizga), bandlar ketma-ket paydo bo'ladi
+const BenefitsScene = ({s}) => {
+  const ACCENT = useContext(AccentCtx);
+  const t = useT();
+  const Card = ({title, items, color, ink, top, t0, emoji}) => {
+    const a = ease((t - t0) / 0.45);
+    return (
+      <div style={{position: 'absolute', left: 50, right: 50, top: top + (1 - a) * 90, opacity: a, borderRadius: 40, background: color, padding: '30px 40px', boxShadow: '0 24px 70px rgba(0,0,0,.45)'}}>
+        <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 72, color: ink, marginBottom: 18}}>{emoji} {title}</div>
+        {items.map((it, i) => {
+          const b = ease((t - (t0 + 0.55 + i * 0.5)) / 0.35);
+          return (<div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT, fontWeight: 700, fontSize: 49, color: ink, margin: '22px 0', opacity: b, transform: `translateX(${(1 - b) * 70}px)`}}>
+            <span style={{display: 'inline-flex', width: 58, height: 58, borderRadius: 29, background: ink, color: color, alignItems: 'center', justifyContent: 'center', fontSize: 38, flex: 'none'}}>✓</span>{it}</div>);
+        })}
+      </div>
+    );
+  };
+  return (
+    <>
+      <Card title="Xaridorga qulay" emoji="🛍" items={s.buyer} color="#ffffff" ink="#0F6E56" top={260} t0={0.1} />
+      <Card title="Sizga tartib" emoji="📈" items={s.seller} color={ACCENT} ink="#2a1a00" top={830} t0={0.1 + (s.gap ?? 2.0)} />
     </>
   );
 };
@@ -670,7 +762,7 @@ export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titl
         start += dur - (i < scenes.length - 1 ? X : 0);
         return (
           <Sequence key={i} from={at} durationInFrames={dur}>
-            <FadeEdges dur={dur} x={X}>
+            <FadeEdges dur={dur} x={X} trans={s.trans}>
               {s.src && !['screen'].includes(s.kind) ? <Clip src={s.src} from={s.from} dur={dur} cx={s.cx} dim={s.dim !== undefined ? s.dim : ((s.kind === 'title' || s.kind === 'end') ? 0.4 : 0)} filt={s.filter || clipFilter} zoom={s.zoom} zoomOut={s.zoomOut} /> : null}
               {s.kind === 'card' && <CardScene s={s} />}
               {s.kind === 'phone' && <PhoneScene s={s} />}
@@ -681,6 +773,8 @@ export const Montage = ({scenes, brand, cta, subs = [], accent, clipFilter, titl
               {s.kind === 'placeholder' && <PlaceholderScene s={s} />}
               {s.kind === 'brandcta' && <BrandCtaScene s={s} />}
               {s.kind === 'ui' && <UiScene s={s} />}
+              {s.kind === 'reel' && <ReelScene s={s} dur={dur} />}
+              {s.kind === 'benefits' && <BenefitsScene s={s} />}
               {s.kind === 'title' && <Title text={brand} top={titlePos === 'top'} />}
               {s.kind === 'lower' && <Lower text={s.text} />}
               {s.kind === 'end' && (<><Title text={brand} top={titlePos === 'top'} /><Cta text={cta} /></>)}

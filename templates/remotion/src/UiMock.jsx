@@ -2,7 +2,7 @@
 // (Mini App: BRAND #1D9E75 / DARK #0F6E56; Kassa to'lov turlari; Telegram bot xabar matnlari).
 // Ma'lumotlar (nomlar, narxlar, sanalar) — NAMUNA. Har bir ekran t (soniya) bo'yicha animatsiya qiladi.
 import React from 'react';
-import {Easing, interpolate} from 'remotion';
+import {Easing, interpolate, Img, staticFile} from 'remotion';
 
 const BRAND = '#1D9E75', DARK = '#0F6E56', INK = '#1F2937', MUTE = '#6B7280', LINE = '#E5E7EB', BG = '#F3F4F6';
 const F = 'var(--fb, Montserrat, "Noto Sans", "DejaVu Sans", sans-serif)';
@@ -214,6 +214,139 @@ const Reports = ({t}) => {
   );
 };
 
+
+
+// ═════════ Kiyim do'koni namunasi (haqiqiy rasmlar bilan) ═════════
+const PH = {jeans: 'pixabay_image_428614.jpg', jacket: 'pixabay_image_4792225.jpg', dress: 'pixabay_image_6115105.jpg', shoes: 'pixabay_image_958805.jpg', tees: 'pixabay_image_4367577.jpg', denim: 'pixabay_image_2564660.jpg'};
+const Photo = ({k, h, pos = '50% 30%', r = 0}) => (<Img src={staticFile(PH[k])} style={{width: '100%', height: h, objectFit: 'cover', objectPosition: pos, display: 'block', borderRadius: r}} />);
+
+// 1) Mini App: katalog → mahsulot (o'lcham tanlash) → buyurtma yuborildi (≈6 s)
+const Shop = ({t}) => {
+  const items = [['jeans', 'Jinsi shim', 249000, '50% 40%'], ['jacket', 'Kurtka', 420000, '50% 30%'], ['dress', 'Koʻylak', 329000, '50% 25%'], ['shoes', 'Krossovka', 289000, '50% 55%']];
+  const pg = ez((t - 2.1) / 0.45);              // mahsulot sahifasi o'ngdan kiradi
+  const size = t > 3.3 ? 2 : -1;
+  const added = t > 4.2;
+  const sent = ez((t - 4.9) / 0.4);
+  return (
+    <div style={{width: '100%', height: '100%', background: BG, fontFamily: F, position: 'relative', overflow: 'hidden'}}>
+      <div style={{background: `linear-gradient(135deg, ${DARK}, ${BRAND})`, padding: '34px 22px 14px', color: '#fff'}}>
+        <div style={{fontSize: 30, fontWeight: 800}}>Moda doʻkoni</div>
+        <div style={{fontSize: 17, opacity: .9}}>🕘 Ochiq · yetkazish va olib ketish</div>
+      </div>
+      <div style={{padding: '12px 16px 0', whiteSpace: 'nowrap', overflow: 'hidden'}}><Chip on size={19} pad="6px 14px">Hammasi</Chip><Chip size={19} pad="6px 14px">Koʻylak</Chip><Chip size={19} pad="6px 14px">Shim</Chip><Chip size={19} pad="6px 14px">Oyoq</Chip></div>
+      <div style={{display: 'flex', flexWrap: 'wrap', gap: 12, padding: '12px 16px'}}>
+        {items.map(([k, n, p, pos], i) => {
+          const a = at(t, 0.15 + i * 0.16);
+          return (<div key={k} style={{width: 223, background: '#fff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 3px 12px rgba(0,0,0,.1)', opacity: a, transform: `translateY(${(1 - a) * 50}px) scale(${i === 2 && t > 1.7 && t < 2.2 ? 1.05 : 1})`, outline: (i === 2 && t > 1.7) ? `4px solid ${BRAND}` : 'none'}}>
+            <Photo k={k} h={178} pos={pos} />
+            <div style={{padding: '8px 12px 12px'}}><div style={{fontSize: 20, fontWeight: 700, color: INK}}>{n}</div><div style={{fontSize: 20, fontWeight: 800, color: DARK}}>{so(p)}</div></div>
+          </div>);
+        })}
+      </div>
+      <Tap x={380} y={430} t={t} t0={1.7} />
+      {/* mahsulot sahifasi */}
+      <div style={{position: 'absolute', inset: 0, background: '#fff', transform: `translateX(${(1 - pg) * 520}px)`, display: pg > 0 ? 'block' : 'none'}}>
+        <Photo k="dress" h={330} pos="50% 22%" />
+        <div style={{padding: '14px 22px'}}>
+          <div style={{fontSize: 31, fontWeight: 800, color: INK}}>Koʻylak</div>
+          <div style={{fontSize: 27, fontWeight: 800, color: DARK, margin: '2px 0 10px'}}>{so(329000)}</div>
+          <div style={{fontSize: 19, color: MUTE, fontWeight: 700, marginBottom: 6}}>Oʻlchami</div>
+          <div style={{whiteSpace: 'nowrap'}}>{['S', 'M', 'L', 'XL'].map((x, i) => <Chip key={x} on={size === i} size={22} pad="7px 22px">{x}</Chip>)}</div>
+          <div style={{fontSize: 19, color: MUTE, fontWeight: 700, margin: '12px 0 6px'}}>Rangi</div>
+          <div style={{display: 'flex', gap: 12}}>{['#3B82F6', '#EC4899', '#10B981'].map((c, i) => <div key={c} style={{width: 36, height: 36, borderRadius: 18, background: c, border: i === 0 ? '4px solid #1F2937' : '4px solid #fff', boxShadow: '0 0 0 2px #E5E7EB'}} />)}</div>
+        </div>
+        <div style={{position: 'absolute', left: 16, right: 16, bottom: 18}}>
+          <div style={{padding: '15px 0', textAlign: 'center', borderRadius: 15, fontSize: 23, fontWeight: 800, color: size >= 0 ? '#fff' : '#9CA3AF', background: size < 0 ? '#E5E7EB' : added ? '#10B981' : `linear-gradient(135deg, ${DARK}, ${BRAND})`}}>
+            {size < 0 ? 'Oʻlchamni tanlang' : added ? '✅ Qoʻshildi!' : '🛒 Savatga qoʻshish'}
+          </div>
+        </div>
+        <Tap x={236} y={500} t={t} t0={3.2} /><Tap x={254} y={692} t={t} t0={4.1} />
+      </div>
+      {/* buyurtma yuborildi */}
+      <div style={{position: 'absolute', inset: 0, background: 'rgba(15,110,86,.96)', opacity: sent, display: sent > 0 ? 'flex' : 'none', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff'}}>
+        <div style={{fontSize: 150, transform: `scale(${0.5 + 0.5 * sent})`}}>✅</div>
+        <div style={{fontSize: 38, fontWeight: 800}}>Buyurtma yuborildi</div>
+      </div>
+      {NOTE}
+    </div>
+  );
+};
+
+// 2) Bitta qoldiq — oddiy ko'rinishda: Kassa sotdi → Telegram do'konda "Tugagan" (karta 940x700)
+const StockOne = ({t}) => {
+  const sold = t > 2.0;
+  const flash = Math.exp(-Math.max(0, t - 2.0) * 3) * (sold ? 1 : 0);
+  return (
+    <div style={{width: '100%', height: '100%', background: 'linear-gradient(160deg,#F7FBF9,#E6F5EF)', fontFamily: F, position: 'relative', padding: 26, boxSizing: 'border-box'}}>
+      <div style={{display: 'flex', gap: 24, height: '100%', alignItems: 'center'}}>
+        <div style={{flex: 1, background: '#fff', borderRadius: 28, padding: 18, boxShadow: '0 10px 30px rgba(0,0,0,.12)', opacity: at(t, 0.2)}}>
+          <div style={{fontSize: 27, fontWeight: 800, color: INK, marginBottom: 10}}>🏪 Doʻkon — Kassa</div>
+          <div style={{borderRadius: 18, overflow: 'hidden'}}><Photo k="dress" h={250} pos="50% 20%" /></div>
+          <div style={{fontSize: 25, fontWeight: 800, color: INK, margin: '10px 0 2px'}}>Koʻylak, L</div>
+          <div style={{fontSize: 21, color: MUTE, fontWeight: 600}}>Qoldiq: <b style={{color: sold ? '#E24B4A' : DARK}}>{sold ? 0 : 1} dona</b></div>
+          <div style={{marginTop: 12, textAlign: 'center', fontSize: 25, fontWeight: 800, color: '#fff', padding: '14px 0', borderRadius: 14, background: sold ? '#10B981' : `linear-gradient(135deg, ${DARK}, ${BRAND})`, transform: `scale(${t > 1.9 && t < 2.1 ? 0.94 : 1})`}}>{sold ? '✅ Sotildi' : 'Sotish'}</div>
+        </div>
+        <div style={{width: 90, textAlign: 'center', opacity: at(t, 1.9, 0.3)}}><div style={{fontSize: 64, filter: `drop-shadow(0 0 ${20 * flash}px ${BRAND})`}}>⚡</div><div style={{fontSize: 18, fontWeight: 800, color: DARK}}>bir zumda</div></div>
+        <div style={{flex: 1, background: '#fff', borderRadius: 28, padding: 18, boxShadow: '0 10px 30px rgba(0,0,0,.12)', opacity: at(t, 0.5)}}>
+          <div style={{fontSize: 27, fontWeight: 800, color: INK, marginBottom: 10}}>📱 Telegram doʻkon</div>
+          <div style={{borderRadius: 18, overflow: 'hidden', position: 'relative'}}><Photo k="dress" h={250} pos="50% 20%" />
+            {sold ? <div style={{position: 'absolute', inset: 0, background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.15 * flash})`}}><span style={{background: '#E24B4A', color: '#fff', fontSize: 40, fontWeight: 800, padding: '8px 30px', borderRadius: 16, transform: 'rotate(-8deg)'}}>Tugagan</span></div> : null}
+          </div>
+          <div style={{fontSize: 25, fontWeight: 800, color: INK, margin: '10px 0 2px'}}>Koʻylak, L</div>
+          <div style={{fontSize: 21, color: MUTE, fontWeight: 600}}>Narxi: <b style={{color: DARK}}>{so(329000)}</b></div>
+          <div style={{marginTop: 12, textAlign: 'center', fontSize: 25, fontWeight: 800, color: sold ? '#9CA3AF' : '#fff', padding: '14px 0', borderRadius: 14, background: sold ? '#E5E7EB' : `linear-gradient(135deg, ${DARK}, ${BRAND})`}}>{sold ? 'Tugagan' : '🛒 Savatga qoʻshish'}</div>
+        </div>
+      </div>
+      {NOTE}
+    </div>
+  );
+};
+
+// 3) Kassa (kiyim do'koni) — laptop
+const KassaShop = ({t}) => {
+  const pays = [['💵', 'Naqd', '#10B981'], ['💳', 'Terminal', '#3B82F6'], ['📱', 'Click', '#6366F1'], ['📲', 'Payme', '#8B5CF6'], ['📒', 'Qarz', '#F59E0B']];
+  const sel = t < 2.6 ? -1 : t < 3.3 ? 0 : t < 4.0 ? 1 : 2;
+  const sold = t > 5.0;
+  const prods = [['jeans', 'Jinsi shim', 249000], ['jacket', 'Kurtka', 420000], ['dress', 'Koʻylak', 329000], ['shoes', 'Krossovka', 289000], ['denim', 'Jinsi kurtka', 379000], ['tees', 'Futbolka', 99000]];
+  const lines = [['Koʻylak, L', 1, 329000], ['Krossovka', 1, 289000]];
+  return (
+    <div style={{width: '100%', height: '100%', background: BG, fontFamily: F, display: 'flex', position: 'relative'}}>
+      <div style={{flex: 1.35, padding: 14}}>
+        <div style={{background: '#fff', borderRadius: 12, padding: '9px 14px', fontSize: 19, color: '#9CA3AF', border: `2px solid ${LINE}`}}>🔍 Mahsulot qidirish…</div>
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12}}>
+          {prods.map(([k, n, p], i) => (
+            <div key={k} style={{width: 148, background: '#fff', borderRadius: 12, overflow: 'hidden', opacity: at(t, 0.2 + i * 0.1), boxShadow: '0 2px 8px rgba(0,0,0,.08)', outline: ((i === 2 && t > 1.2 && t < 1.9) || (i === 3 && t > 1.8 && t < 2.5)) ? `4px solid ${BRAND}` : 'none'}}>
+              <Photo k={k} h={104} /><div style={{padding: '5px 8px 7px'}}><div style={{fontSize: 16, fontWeight: 700, color: INK}}>{n}</div><div style={{fontSize: 16, fontWeight: 800, color: DARK}}>{so(p)}</div></div>
+            </div>))}
+        </div>
+      </div>
+      <div style={{flex: 1, background: '#fff', padding: 16, borderLeft: `2px solid ${LINE}`, display: 'flex', flexDirection: 'column'}}>
+        <div style={{fontSize: 25, fontWeight: 800, color: INK}}>Savat</div>
+        <div style={{flex: 1, marginTop: 6}}>{lines.map(([n, q, pr], i) => (<div key={i} style={{display: 'flex', justifyContent: 'space-between', fontSize: 18, padding: '8px 0', borderBottom: `1px solid ${LINE}`, opacity: at(t, 1.4 + i * 0.7), color: INK, fontWeight: 600}}><span>{n} × {q}</span><span>{so(pr)}</span></div>))}</div>
+        <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 25, fontWeight: 800, color: DARK, margin: '6px 0 10px'}}><span>Jami</span><span>{so(618000)}</span></div>
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: 7}}>{pays.map(([ic, n, c], i) => <Chip key={n} on={sel === i} color={c} size={16} pad="6px 11px">{ic} {n}</Chip>)}</div>
+        <div style={{marginTop: 12, textAlign: 'center', fontSize: 23, fontWeight: 800, color: '#fff', borderRadius: 13, padding: '12px 0', background: sold ? '#10B981' : `linear-gradient(135deg, ${DARK}, ${BRAND})`}}>{sold ? '✅ Sotildi' : 'Sotish'}</div>
+      </div>
+      {NOTE}
+    </div>
+  );
+};
+
+// 4) Telegram bot xabarlari (kiyim do'koni)
+const NotifyShop = ({t}) => {
+  const Msg = ({t0, children}) => (<div style={{background: '#fff', borderRadius: '22px 22px 22px 6px', padding: '16px 20px', marginBottom: 16, boxShadow: '0 4px 14px rgba(0,0,0,.12)', opacity: at(t, t0, 0.4), transform: `translateY(${(1 - at(t, t0, 0.4)) * 40}px) scale(${0.95 + 0.05 * at(t, t0, 0.4)})`, fontSize: 22, color: INK, lineHeight: 1.45}}>{children}</div>);
+  return (
+    <div style={{width: '100%', height: '100%', background: '#DCE9F0', fontFamily: F, position: 'relative'}}>
+      <div style={{background: '#2AABEE', padding: '34px 22px 14px', color: '#fff', fontSize: 26, fontWeight: 800}}>✈️ BozorPro bot</div>
+      <div style={{padding: '22px 16px'}}>
+        <Msg t0={0.4}><b style={{fontSize: 24}}>🛍 Yangi buyurtma!</b><br />📦 Mahsulotlar: 2 ta<br />💰 Summa: <b>{so(618000)}</b><br />🚗 Yetkazish</Msg>
+        <Msg t0={2.0}><b style={{fontSize: 24}}>📦 Zaxira kam!</b><br />Mahsulot: <b>Jinsi shim</b><br />Qoldi: <b>2 dona</b><br />Iltimos, zaxirani toʻldiring!</Msg>
+      </div>
+      {NOTE}
+    </div>
+  );
+};
+
 export const UiScreen = ({type, t}) => {
   if (type === 'catalog') return <Catalog t={t} />;
   if (type === 'variants') return <Variants t={t} />;
@@ -222,5 +355,9 @@ export const UiScreen = ({type, t}) => {
   if (type === 'batches') return <Batches t={t} />;
   if (type === 'notify') return <Notify t={t} />;
   if (type === 'reports') return <Reports t={t} />;
+  if (type === 'shop') return <Shop t={t} />;
+  if (type === 'stockone') return <StockOne t={t} />;
+  if (type === 'kassashop') return <KassaShop t={t} />;
+  if (type === 'notifyshop') return <NotifyShop t={t} />;
   return null;
 };
