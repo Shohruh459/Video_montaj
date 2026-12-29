@@ -238,3 +238,4 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - `projects/oyat-falak-2026-12-29` (Yosin 36:40, 9:16, ~52 s). Blender: `scenes3d/space.py` (bpy 5.3, Python 3.13 venv: `pip install bpy`), galaktika: `scenes3d/galaxy.py` (numpy), yozuvlar: `build.mjs`, yig'ish: `compose.py`. Teksturalar `broll/tex` (gitda yo'q; npm `three-globe` va `satviz` paketlaridan), manbalar CREDITS.md da.
 - Yangi ovoz: Gapiring v2, CC BY 4.0 (tijoratga ruxsat, muallif ko'rsatiladi): `scripts/tts_gapiring.py`, `tokenizers<0.23` shart.
 - Qoida: oyat matni faqat Tanzil'dan, AI bilan tilovat yo'q, oyat ostida musiqa yo'q. Ovoz: m1 (erkak) — foydalanuvchi TASDIQLAGAN. Ochiq: tarjimaga tijoriy ruxsat.
+- Qoralama 540x960 yig'ildi va QC dan o'tdi (`out/oyat-falak_draft.mp4`, gitda yo'q). Keyingi: foydalanuvchi ma'qullasa 1080p render (`--scale 100`, 3+ soat CPU).

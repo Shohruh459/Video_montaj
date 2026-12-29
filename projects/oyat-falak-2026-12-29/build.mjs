@@ -15,14 +15,14 @@ const T = {
  intro: `<div class="t" style="top:330px"><div class="k">Qur’oni Karim</div><div class="h2">1400 yil avval<br>nozil bo‘lgan oyat</div></div>`,
  ar: `<div class="t" style="top:190px"><div class="ar" dir="rtl">${AR}</div></div>`,
  tr1: `<div class="t" style="top:1210px"><div class="s">Na quyoshning oyga yetib olmog‘i durust bo‘lar,</div></div>`,
- tr2: `<div class="t" style="top:1210px"><div class="s">va na kecha kunduzdan o‘zib ketar.</div></div>`,
+ tr2: `<div class="t" style="top:1210px"><div class="s">va na kecha<br>kunduzdan o‘zib ketar.</div></div>`,
  tr3: `<div class="t" style="top:1210px"><div class="s"><b>Har biri falakda<br>suzib yurar.</b></div></div>`,
  ref: `<div class="t" style="top:1210px"><div class="k">Yosin surasi, 40-oyat</div><div class="c">Tarjima: Shayx Muhammad Sodiq<br>Muhammad Yusuf</div></div>`,
  moon: `<div class="t" style="top:210px"><div class="k">Oy · Yer atrofida</div><div class="n">≈ 1 <i>km/s</i></div></div>`,
  gal: `<div class="t" style="top:210px"><div class="k">Quyosh · galaktika markazi atrofida</div><div class="n">200+ <i>km/s</i></div></div>`,
  gal2: `<div class="t" style="top:1290px"><div class="s2">Bir marta to‘liq aylanishi<br><b>≈ 230 million yil</b></div></div>`,
- end: `<div class="t" style="top:1290px"><div class="h">Har biri<br><b>o‘z yo‘lida</b></div><div class="k" style="margin-top:44px">Yosin, 36:40</div></div>`,
- note: `<div class="t" style="top:1590px"><div class="f">Masofa va o‘lchamlar shartli ko‘rsatilgan</div></div>`,
+ end: `<div class="t" style="top:1350px"><div class="h">Har biri<br><b>o‘z yo‘lida</b></div><div class="k" style="margin-top:44px">Yosin, 36:40</div></div>`,
+ note: `<div class="t" style="top:1650px"><div class="f">Masofa va o‘lchamlar shartli ko‘rsatilgan</div></div>`,
 };
 const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1080, height: 1920}});
 for (const [k, h] of Object.entries(T)) {
@@ -30,7 +30,7 @@ for (const [k, h] of Object.entries(T)) {
  .t{position:absolute;left:80px;right:80px;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 44px rgba(0,0,0,.8)}
  .h{font:600 104px/1.16 P}.h b,.s b,.s2 b{color:#ffd27a;font-weight:inherit}.h2{font:600 76px/1.22 P;margin-top:28px}
  .k{font-weight:700;font-size:38px;letter-spacing:1px;color:#ffd27a}.s{font-weight:700;font-size:60px;line-height:1.32}.s2{font-weight:500;font-size:46px;line-height:1.4}.s2 b{font-weight:700;font-size:62px}
- .c{font-size:36px;line-height:1.4;margin-top:20px;color:#e8edf5}.n{font:700 176px/1.15 M;letter-spacing:-4px;margin-top:10px}.n i{font:500 70px M;letter-spacing:0}
+ .c{font-weight:700;font-size:38px;line-height:1.4;margin-top:20px;color:#fff}.n{font:700 176px/1.15 M;letter-spacing:-4px;margin-top:10px}.n i{font:500 70px M;letter-spacing:0}
  .f{font-size:30px;color:#c3ccd9}.ar{text-wrap:balance;font:400 82px/2.15 Q}</style>${h}`);
  await p.evaluate(() => document.fonts.ready);
  const bad = await p.evaluate(() => { const o = [...document.querySelectorAll('.t *')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 60 || r.right > 1020 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display === 'block'; }); return o.length; });

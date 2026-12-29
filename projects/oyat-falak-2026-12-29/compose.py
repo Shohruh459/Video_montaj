@@ -2,7 +2,7 @@
 import argparse, pathlib, subprocess
 ap = argparse.ArgumentParser(); ap.add_argument("frames"); ap.add_argument("ov"); ap.add_argument("out"); ap.add_argument("--w", type=int, default=540); ap.add_argument("--voice", default="m1")
 a = ap.parse_args(); here = pathlib.Path(__file__).resolve().parent; W, H = a.w, a.w * 16 // 9; k = W / 540
-X = .4
+X = 0.4
 shots = [("sun", 132, .55, 14), ("earthrise", 132, .28, 9), ("ayah", 552, .24, 9), ("moon", 330, .24, 9), ("gal", 324, 0, 0), ("end", 165, .6, 12)]   # nom, kadr, bloom, radius
 start = []; t = 0
 for _, n, *_r in shots: start.append(t); t += n / 30 - X
@@ -25,14 +25,14 @@ cur = "v0"
 for i in range(1, len(shots)): f.append(f"[{cur}][v{i}]xfade=transition=fade:duration={X}:offset={start[i]:.3f}[x{i}]"); cur = f"x{i}"
 for j, (n, s, e) in enumerate(ov):
     d = e - s; q = .5
-    f.append(f"[{len(shots) + j}:v]scale={W}:{H}:flags=lanczos,format=rgba,fade=in:d={q}:alpha=1,fade=out:st={d - .3:.3f}:d=.3:alpha=1,setpts=PTS+{s:.3f}/TB[o{j}]")
+    f.append(f"[{len(shots) + j}:v]scale={W}:{H}:flags=lanczos,format=rgba,fade=in:d={q}:alpha=1,fade=out:st={d - .3:.3f}:d=0.3:alpha=1,setpts=PTS+{s:.3f}/TB[o{j}]")
     f.append(f"[{cur}][o{j}]overlay=eof_action=pass:format=gbrp[y{j}]"); cur = f"y{j}"
-f.append(f"[{cur}]fade=in:d=.3,fade=out:st={total - .6:.3f}:d=.6,format=yuv420p[vo]")
+f.append(f"[{cur}]fade=in:d=0.3,fade=out:st={total - .6:.3f}:d=0.6,format=yuv420p[vo]")
 o = len(shots) + len(ov)
-for j, (i, s) in enumerate(voice): f.append(f"[{o + j}:a]aresample=48000,afade=in:d=.02,areverse,afade=in:d=.03,areverse,adelay={int(s * 1000)}:all=1[w{j}]")
+for j, (i, s) in enumerate(voice): f.append(f"[{o + j}:a]aresample=48000,afade=in:d=0.02,areverse,afade=in:d=0.03,areverse,adelay={int(s * 1000)}:all=1[w{j}]")
 f.append("".join(f"[w{j}]" for j in range(len(voice))) + f"amix={len(voice)}:normalize=0,highpass=f=70,apad,atrim=0:{total:.3f},aformat=channel_layouts=stereo[vx]")
 # musiqa yo'q (oyat ostida qo'yilmaydi) - faqat juda past "fazo" shovqini
-f.append(f"anoisesrc=color=brown:sample_rate=48000:amplitude=.5:seed=3:duration={total:.3f},lowpass=f=220,highpass=f=45,tremolo=f=.12:d=.4,volume=-24dB,afade=in:d=1.5,afade=out:st={total - 1.5:.3f}:d=1.5,aformat=channel_layouts=stereo[am]")
+f.append(f"anoisesrc=color=brown:sample_rate=48000:amplitude=0.5:seed=3:duration={total:.3f},lowpass=f=220,highpass=f=45,tremolo=f=0.12:d=0.4,volume=-24dB,afade=in:d=1.5,afade=out:st={total - 1.5:.3f}:d=1.5,aformat=channel_layouts=stereo[am]")
 f.append("[vx][am]amix=2:normalize=0[ao]")
 raw = str(pathlib.Path(a.out).with_suffix(".raw.mp4"))
 subprocess.run(cmd + ["-filter_complex", ";".join(f), "-map", "[vo]", "-map", "[ao]", "-t", f"{total:.3f}", "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", raw], check=True)
