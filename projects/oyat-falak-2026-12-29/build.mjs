@@ -1,0 +1,39 @@
+// Yozuvlarni (shaffof PNG) Chromium bilan chizadi: node build.mjs OUT_DIR
+import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
+const {chromium} = createRequire(import.meta.url)('playwright');
+const here = path.dirname(fileURLToPath(import.meta.url)), out = process.argv[2]; fs.mkdirSync(out, {recursive: true});
+const nm = path.join(here, '../../templates/remotion/node_modules/@fontsource');
+const b64 = f => 'data:font/woff2;base64,' + fs.readFileSync(f).toString('base64');
+const face = (fam, w, f, r = '') => `@font-face{font-family:"${fam}";font-weight:${w};src:url(${b64(f)}) format("woff2");${r}}`;
+const EXT = 'unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1EFF;';
+const css = [500, 700].flatMap(w => [face('M', w, `${nm}/montserrat/files/montserrat-latin-ext-${w}-normal.woff2`, EXT), face('M', w, `${nm}/montserrat/files/montserrat-latin-${w}-normal.woff2`)]).join('')
+ + face('P', 600, `${nm}/playfair-display/files/playfair-display-latin-600-normal.woff2`) + face('Q', 400, `${here}/broll/fonts/amiri-quran-arabic-400-normal.woff2`);
+// Tanzil Uthmani matni, o'zgartirilmagan (tanzil.net)
+const AR = fs.readFileSync(`${here}/ayah_36_40.txt`, 'utf8').trim();
+const T = {
+ hook: `<div class="t" style="top:230px"><div class="h">Quyosh bir joyda<br><b>turibdimi?</b></div></div>`,
+ intro: `<div class="t" style="top:330px"><div class="k">Qur’oni Karim</div><div class="h2">1400 yil avval<br>nozil bo‘lgan oyat</div></div>`,
+ ar: `<div class="t" style="top:190px"><div class="ar" dir="rtl">${AR}</div></div>`,
+ tr1: `<div class="t" style="top:1210px"><div class="s">Na quyoshning oyga yetib olmog‘i durust bo‘lar,</div></div>`,
+ tr2: `<div class="t" style="top:1210px"><div class="s">va na kecha kunduzdan o‘zib ketar.</div></div>`,
+ tr3: `<div class="t" style="top:1210px"><div class="s"><b>Har biri falakda<br>suzib yurar.</b></div></div>`,
+ ref: `<div class="t" style="top:1210px"><div class="k">Yosin surasi, 40-oyat</div><div class="c">Tarjima: Shayx Muhammad Sodiq<br>Muhammad Yusuf</div></div>`,
+ moon: `<div class="t" style="top:210px"><div class="k">Oy · Yer atrofida</div><div class="n">≈ 1 <i>km/s</i></div></div>`,
+ gal: `<div class="t" style="top:210px"><div class="k">Quyosh · galaktika markazi atrofida</div><div class="n">200+ <i>km/s</i></div></div>`,
+ gal2: `<div class="t" style="top:1290px"><div class="s2">Bir marta to‘liq aylanishi<br><b>≈ 230 million yil</b></div></div>`,
+ end: `<div class="t" style="top:300px"><div class="h">Har biri<br><b>o‘z yo‘lida</b></div><div class="k" style="margin-top:44px">Yosin, 36:40</div></div>`,
+ note: `<div class="t" style="top:1590px"><div class="f">Masofa va o‘lchamlar shartli ko‘rsatilgan</div></div>`,
+};
+const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1080, height: 1920}});
+for (const [k, h] of Object.entries(T)) {
+ await p.setContent(`<style>${css}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;color:#fff;font-family:M;font-weight:500;text-align:center}
+ .t{position:absolute;left:80px;right:80px;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 44px rgba(0,0,0,.8)}
+ .h{font:600 104px/1.16 P}.h b,.s b,.s2 b{color:#ffd27a;font-weight:inherit}.h2{font:600 76px/1.22 P;margin-top:28px}
+ .k{font-weight:700;font-size:38px;letter-spacing:1px;color:#ffd27a}.s{font-weight:700;font-size:60px;line-height:1.32}.s2{font-weight:500;font-size:46px;line-height:1.4}.s2 b{font-weight:700;font-size:62px}
+ .c{font-size:36px;line-height:1.4;margin-top:20px;color:#e8edf5}.n{font:700 176px/1.15 M;letter-spacing:-4px;margin-top:10px}.n i{font:500 70px M;letter-spacing:0}
+ .f{font-size:30px;color:#c3ccd9}.ar{text-wrap:balance;font:400 82px/2.15 Q}</style>${h}`);
+ await p.evaluate(() => document.fonts.ready);
+ const bad = await p.evaluate(() => { const o = [...document.querySelectorAll('.t *')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 60 || r.right > 1020 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display === 'block'; }); return o.length; });
+ await p.screenshot({path: `${out}/${k}.png`, omitBackground: true}); console.log(k, bad ? 'CHETDAN CHIQDI' : 'ok');
+}
+await b.close();

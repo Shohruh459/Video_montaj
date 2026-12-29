@@ -233,3 +233,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - `projects/bozor-kiyim-2026-12-17`: 8 sahna, 34 s. Yangi: `reel` (ko'p kadrli tez kesish + `pops` kinetik yozuv), `benefits`, `ui` 3D kirish, o'tishlar (`trans`: whip/zoom/flash/up), UiMock: shop/stockone/kassashop/notifyshop.
 - `scripts/synth_bed.py` — original musiqa va SFX; make_video build: `"music":"synth"`, `"sfx":true`.
 - Voice backend ish oxirida to'xtatiladi (bash scripts/start_voice.sh bilan qayta yoqiladi).
+
+## Oyat + 3D kosmos (2026-12-29) — QORALAMA
+- `projects/oyat-falak-2026-12-29` (Yosin 36:40, 9:16, ~52 s). Blender: `scenes3d/space.py` (bpy 5.3, Python 3.13 venv: `pip install bpy`), galaktika: `scenes3d/galaxy.py` (numpy), yozuvlar: `build.mjs`, yig'ish: `compose.py`. Teksturalar `broll/tex` (gitda yo'q; npm `three-globe` va `satviz` paketlaridan), manbalar CREDITS.md da.
+- Yangi ovoz: Gapiring v2, CC BY 4.0 (tijoratga ruxsat, muallif ko'rsatiladi): `scripts/tts_gapiring.py`, `tokenizers<0.23` shart.
+- Qoida: oyat matni faqat Tanzil'dan, AI bilan tilovat yo'q, oyat ostida musiqa yo'q. Ochiq: ovoz tanlovi (m1/f1), tarjimaga tijoriy ruxsat.

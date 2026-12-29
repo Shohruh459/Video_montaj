@@ -1,0 +1,7 @@
+- Qur'on matni: Tanzil Project, tanzil.net, CC BY 3.0 (Uthmani, o'zgartirilmagan)
+- Tarjima: Shayx Muhammad Sodiq Muhammad Yusuf (Tanzil uz.sodik) — mualliflik huquqi bor; tijoriy joylashdan oldin ruxsat aniqlansin
+- Ovoz: Gapiring v2 by Gapi (islomov/gapi-uz-gapiring-v2), CC BY 4.0, Kyutai Pocket TTS asosida
+- Oy va Quyosh xaritasi: Solar System Scope (INOVE), CC BY 4.0
+- Yer xaritalari: three-globe paketidagi NASA Blue Marble / Black Marble va bulutlar (paket MIT)
+- Shriftlar: Amiri Quran, Montserrat, Playfair Display (OFL 1.1)
+- 3D: o'zimizniki (Blender/bpy, numpy)
