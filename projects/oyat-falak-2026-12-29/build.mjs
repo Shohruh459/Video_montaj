@@ -21,7 +21,7 @@ const T = {
  moon: `<div class="t" style="top:210px"><div class="k">Oy · Yer atrofida</div><div class="n">≈ 1 <i>km/s</i></div></div>`,
  gal: `<div class="t" style="top:210px"><div class="k">Quyosh · galaktika markazi atrofida</div><div class="n">200+ <i>km/s</i></div></div>`,
  gal2: `<div class="t" style="top:1290px"><div class="s2">Bir marta to‘liq aylanishi<br><b>≈ 230 million yil</b></div></div>`,
- end: `<div class="t" style="top:300px"><div class="h">Har biri<br><b>o‘z yo‘lida</b></div><div class="k" style="margin-top:44px">Yosin, 36:40</div></div>`,
+ end: `<div class="t" style="top:1290px"><div class="h">Har biri<br><b>o‘z yo‘lida</b></div><div class="k" style="margin-top:44px">Yosin, 36:40</div></div>`,
  note: `<div class="t" style="top:1590px"><div class="f">Masofa va o‘lchamlar shartli ko‘rsatilgan</div></div>`,
 };
 const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1080, height: 1920}});

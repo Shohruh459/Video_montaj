@@ -1,5 +1,5 @@
 # "Har biri falakda suzib yurar" — oyat + 3D kosmos (9:16, ~52 s)
-Holat: QORALAMA, foydalanuvchi tasdig'i kutilmoqda.
+Holat: QORALAMA; ovoz (Gapiring m1, erkak) tasdiqlangan, video tasdigʻi kutilmoqda.
 
 | # | Sahna (3D) | Ovoz (Gapiring v2, m1, narrator/book) |
 |---|---|---|

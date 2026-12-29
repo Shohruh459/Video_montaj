@@ -85,7 +85,9 @@ def sun_ball(r, loc, strength=2.6):
     t.l(co.outputs["Object"], no.inputs["Vector"])
     _, g = t.dot((0, 0, 1)); nv = t.n("ShaderNodeVectorMath", _operation="DOT_PRODUCT"); t.l(g.outputs["Normal"], nv.inputs[0]); t.l(g.outputs["Incoming"], nv.inputs[1])
     lum = t.math("MULTIPLY", t.math("POWER", t.math("ADD", no.outputs[0], .32), 3.2), t.math("ADD", t.math("MULTIPLY", nv.outputs["Value"], .75), .3))
-    tn = t.n("ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY"); tn.inputs[0].default_value = 1; tn.inputs[7].default_value = (1, 1, 1, 1); bw = t.n("ShaderNodeRGBToBW"); t.l(c.outputs[0], bw.inputs[0]); cr = t.n("ShaderNodeValToRGB"); q = cr.color_ramp.elements; q[0].position = .12; q[0].color = (.75, .10, .004, 1); q[1].position = .75; q[1].color = (1, .85, .40, 1); z = q.new(.38); z.color = (1, .36, .03, 1); t.l(bw.outputs[0], cr.inputs[0]); t.l(cr.outputs[0], tn.inputs[6]); t.l(tn.outputs[2], em.inputs[0]); t.l(t.math("MULTIPLY", lum, strength), em.inputs[1]); t.l(em.outputs[0], out.inputs[0])
+    tn = t.n("ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY"); tn.inputs[0].default_value = 1; tn.inputs[7].default_value = (1, 1, 1, 1); bw = t.n("ShaderNodeRGBToBW"); t.l(c.outputs[0], bw.inputs[0]); cr = t.n("ShaderNodeValToRGB"); q = cr.color_ramp.elements; q[0].position = .12; q[0].color = (.75, .10, .004, 1); q[1].position = .75; q[1].color = (1, .85, .40, 1); z = q.new(.38); z.color = (1, .36, .03, 1); t.l(bw.outputs[0], cr.inputs[0]);
+    if a.shot == "end": q[0].color, z.color, q[2].color = (1, .50, .06, 1), (1, .70, .16, 1), (1, .88, .45, 1)   # AgX qizilni pushti qiladi
+    t.l(cr.outputs[0], tn.inputs[6]); t.l(tn.outputs[2], em.inputs[0]); t.l(t.math("MULTIPLY", lum, strength), em.inputs[1]); t.l(em.outputs[0], out.inputs[0])
     o = sphere("sun", r, loc, m, 256); o.visible_diffuse = False; return o
 
 def orbit(R, c, col, w=.01, strength=1.6, rot=(0, 0, 0)):
