@@ -244,3 +244,9 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Foydalanuvchi qarori: oyat/hadisli videolar ustoz ko'rmaguncha reklama qilinmaydi va joylanmaydi; ustoz javobini o'zi aytadi. Matnlar sodda bo'lsin.
 - `Shohruh459/Bilimli-bolajon` (public) faqat o'qildi. Undagi qoidalar: tasdiqlanmagan diniy matn yo'q, oyat/hadisni sun'iy ovoz o'qimaydi, tashqi so'rov yo'q, arzon telefon, rasmlar jami <= 1500 KB.
 - So'rov: ilova ko'rinishi film kabi realroq bo'lsin. Reja: Full HD oyat videosi tugagach BITTA ekran (start) namunasi shu sessiyada, eski/yangi yonma-yon; ma'qullansa qolganlari. Rasm kodi: `tools/rasm3d/` (bpy).
+
+## Yangilanish (2026-12-30) — Bilimli bolajon: Koinot va O'rmon ko'rinishlari
+- Repo `Shohruh459/bilimli-bolajon`, tarmoq `claude/koinot-ormon-korinishi` (main'ga QO'SHILMAGAN; main'ga push = jonli saytga chiqish, buni egasi hal qiladi).
+- Koinot (fazogir, o'g'li tanladi), O'rmon (olmaxon, qizi tanladi), Bog' ham qoldi. Lint, unit, build, 160 ta e2e — toza.
+- Tavsiyalar aytildi, javob kutilmoqda: videolar — "Ota-ona bilan" bo'limida, ustoz ruxsatidan keyin; ixtiyoriy yordam kartasi — faqat ota-ona panelida; 10 000 so'mlik qulf tavsiya etilmadi. Pul olishdan OLDIN CC BY-NC ovozlar Gapiring yoki jonli ovozga almashtiriladi.
+- Oyat videosi Full HD: kadrlar scratchpad `t/hd` da, `t/hd.sh` davom ettiradi (`projects/oyat-falak-2026-12-29`).
