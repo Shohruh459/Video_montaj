@@ -239,3 +239,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Yangi ovoz: Gapiring v2, CC BY 4.0 (tijoratga ruxsat, muallif ko'rsatiladi): `scripts/tts_gapiring.py`, `tokenizers<0.23` shart.
 - Qoida: oyat matni faqat Tanzil'dan, AI bilan tilovat yo'q, oyat ostida musiqa yo'q. Ovoz: m1 (erkak) — foydalanuvchi TASDIQLAGAN. Ochiq: tarjimaga tijoriy ruxsat.
 - v2 (2026-12-30): arabcha matn o'rniga lotincha tarjima + oyat raqami, soddaroq tushuntirish, ~65 s. Full HD render: `space.py ... --scale 100 --spp 8 --threads 1`, 4 ta jarayon (~5-6 soat), galaktika `galaxy.py hd/gal 594 1080 1920`; keyin `compose.py hd ov2 OUT --w 1080`. Kadr sonlari `compose.py` dagi `shots` da. Kadrlar faqat sessiya konteynerida.
+
+## Bilimli bolajon bilan bog'liqlik (2026-12-30)
+- Foydalanuvchi qarori: oyat/hadisli videolar ustoz ko'rmaguncha reklama qilinmaydi va joylanmaydi; ustoz javobini o'zi aytadi. Matnlar sodda bo'lsin.
+- `Shohruh459/Bilimli-bolajon` (public) faqat o'qildi. Undagi qoidalar: tasdiqlanmagan diniy matn yo'q, oyat/hadisni sun'iy ovoz o'qimaydi, tashqi so'rov yo'q, arzon telefon, rasmlar jami <= 1500 KB.
+- So'rov: ilova ko'rinishi film kabi realroq bo'lsin. Reja: Full HD oyat videosi tugagach BITTA ekran (start) namunasi shu sessiyada, eski/yangi yonma-yon; ma'qullansa qolganlari. Rasm kodi: `tools/rasm3d/` (bpy).
