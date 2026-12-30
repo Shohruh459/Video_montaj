@@ -254,3 +254,8 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Ovoz tanlangach: `npm run tts:reja -- --force` → `scripts/gen_gapiring.py` (~368 ibora) → egasi eshitadi → manifest, test (seed 42), Sozlamalar litsenziya yozuvi va docs yangilanadi. Keyin: har bolaga alohida profil.
 - 2026-12-30: egasi **2-ovozni** (ayol, iliq: Gapiring f1/assistant/warm) tanladi; karta raqami keyinroq. 368 ibora yangidan yozildi va nutqni tanish dasturi bilan tekshirildi (`scripts/ovoz_tekshir.py`; qisqa so'zlarda model ortiqcha tovush qo'shadi, shuning uchun variantlardan tanlanadi). Eng qiyin 25 tasi egasiga eshitishga yuborildi (`ovoz-tekshirish.mp4`) — raqamini aytganlarini qayta yozish kerak.
 - Har bolaga alohida profil qo'shildi (`storage.ts`, `bolalar.ts`, `kim.ts`). main'ga chiqarish — hali ruxsat yo'q.
+
+## Yangilanish (2026-12-30, oyat videosi tayyor; ovoz tuzatishlari)
+- `projects/oyat-falak-2026-12-29/out/oyat-falak_final.mp4` (1080x1920, 64.8 s, 64 MB, −14.3 LUFS, qc toza) foydalanuvchiga yuborildi. **Ustoz ruxsatisiz eʼlon/reklama yoʻq.** Tarjimadan tijoriy foydalanish ruxsati ochiq.
+- Bilimli bolajon: foydalanuvchi 25 iborani eshitdi: "Ofarin" → "afarin" eshitiladi, "Je, jo'ja"da "Je" yoʻq, qolgani yaxshi. Nomzodlar `.tts-work/nomzod/` da, `ovoz-tekshirish-2.mp4` yuborildi: 1–3 Ofarin (~12, ~32, ~02), 4–5 Je (~21, ~26), 6 Ze (~05), 7 He (~02), 8–14 hozirgi yozuvlar (l n k m p q ch). **Tanlov kutilmoqda**, ilovaga hali qoʻyilmagan.
+- Tanlangach: nomzodni `.tts-work/yangi/<kalit>.mp3` ga koʻchir → `gen_gapiring.py --ilovaga .tts-work/yangi` → testlar → push. main'ga chiqarish (PR) ruxsati ham kutilmoqda.
