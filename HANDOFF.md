@@ -250,3 +250,5 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Koinot (fazogir, o'g'li tanladi), O'rmon (olmaxon, qizi tanladi), Bog' ham qoldi. Lint, unit, build, 160 ta e2e — toza.
 - Tavsiyalar aytildi, javob kutilmoqda: videolar — "Ota-ona bilan" bo'limida, ustoz ruxsatidan keyin; ixtiyoriy yordam kartasi — faqat ota-ona panelida; 10 000 so'mlik qulf tavsiya etilmadi. Pul olishdan OLDIN CC BY-NC ovozlar Gapiring yoki jonli ovozga almashtiriladi.
 - Oyat videosi Full HD: kadrlar scratchpad `t/hd` da, `t/hd.sh` davom ettiradi (`projects/oyat-falak-2026-12-29`).
+- Foydalanuvchi 2026-12-30 da HAMMA takliflarga rozi bo'ldi. Qilindi (o'sha tarmoqda): ota-ona ekranida "Ota-ona bilan köramiz" va yashirin "Loyihaga yordam" (karta raqami yo'q). Egasidan kutilyapti: ovoz tanlovi (4 namuna yuborildi, Gapiring: 1 f1/cheerful, 2 f1/warm, 3 f1/narrator tale, 4 m1/cheerful), karta raqami, main'ga chiqarish ruxsati.
+- Ovoz tanlangach: `npm run tts:reja -- --force` → `scripts/gen_gapiring.py` (~368 ibora) → egasi eshitadi → manifest, test (seed 42), Sozlamalar litsenziya yozuvi va docs yangilanadi. Keyin: har bolaga alohida profil.
