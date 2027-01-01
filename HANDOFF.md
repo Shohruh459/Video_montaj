@@ -278,3 +278,4 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - **PR #22** ochildi (0.25.0 bola holati), e2e 222/222. Birlashtirishni foydalanuvchi qiladi; keyin deploy tekshiruvi. Soʻng 3–5 kunlik haqiqiy natija surati asosida "Yulduzli sinov".
 - **PR #22 birlashdi** (main 767dd4d). Kutilmoqda: iPhone tixo sinovi javobi; 3–5 kundan keyin har bolaning "Natijalar" surati → "Yulduzli sinov".
 - **Telegram mini app** (foydalanuvchi maʼqulladi): branch `claude/telegram-mini-app`, 0.26.0. Bot yoʻriqnomasi `projects/ilova-korinish/TELEGRAM-BOT.md`; botni foydalanuvchi ochadi, token kerak emas. iPhone tixo rejimida ovoz chiqdi (tasdiqlandi).
+- Bot ochildi: `@ilmli_bolajon_bot` (nomi "Ilmli bolajon"). About/Description matnlari va rasmi berildi; telefonda sinash kutilmoqda.

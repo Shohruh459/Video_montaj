@@ -11,6 +11,9 @@
 7. `/mybots` → botingiz → **Edit Bot** → **Edit Botpic**: `bot-rasmi.png` ni yuboring.
 8. **Edit Description**:
    > 3–7 yoshli bolalar uchun o'zbekcha ta'limiy o'yinlar: harflar, raqamlar, ranglar, hayvonlar. Reklama yo'q, xarid yo'q.
+9. **Edit About**: `3–7 yoshli bolalar uchun o'zbekcha ta'limiy o'yinlar. Bepul, reklamasiz.`
+10. **Edit Description Picture**: `bot-tavsif-rasmi.png` (640×360).
+11. Commands va Privacy Policy — bo'sh qoladi (bot buyruqlarga javob bermaydi).
 
 Tugmalar nomi biroz boshqacha bo'lsa, ekran suratini yuboring.
 
