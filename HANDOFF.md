@@ -285,3 +285,4 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Yangi gʻoya (foydalanuvchi): kattalar uchun arab tili/talaffuz va Qurʼon-hadis asosida bilim testlari (erkak/ayol alohida), qiynalganini takrorlash. Taklif berildi, javob kutilmoqda. Ustoz tasdigʻisiz matn chiqarilmaydi, iymon ballga solinmaydi.
 - 0.27.0 toʻliq e2e 238/238; ovoz tanlovidan keyin PR.
 - E/Ve/Fe (1, 6, 8) tanlandi va 0.27.0 branchiga qoʻyildi. Ilovada baʼzi ovozlarda aks-sado: ustma-ust chalish yoʻq, fayllarda aniq aks-sado topilmadi; 5 shubhali `ovoz-tekshirish-10.mp4` (kattakichik.top.kichik, harflar.soz.k, husnixat.daraja-ochildi, ranglar.daraja-ochildi, tafakkur.gul) — javob kutilmoqda. PR uchun ruxsat soʻralgan.
+- **PR #24** ochildi (0.27.0). Birlashgach foydalanuvchi tekshiradi, soʻng oilalarga xabar.
