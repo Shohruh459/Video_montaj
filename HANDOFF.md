@@ -281,3 +281,5 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - Bot ochildi: `@ilmli_bolajon_bot` (nomi "Ilmli bolajon"). About/Description matnlari va rasmi berildi; telefonda sinash kutilmoqda.
 - **PR #23** ochildi (0.26.0 Telegram). Eski versiya iPhone Telegramʼda ochildi, yulduz saqlandi. Birlashgach: telefonda surish/yopish/"Brauzerda ochish" tekshiruvi → `projects/ilova-korinish/OILALARGA-XABAR.md` bilan 10–20 oila.
 - **PR #23 birlashdi** (main 5447769). Kutilmoqda: Telegramʼda surish/yopish/"Brauzerda ochish" tekshiruvi, soʻng oilalarga xabar.
+- **0.27.0** branch `claude/harf-va-yuklash` (PR yoʻq): foizli yuklanish, "Yangi versiya oçilmoqda", harf kartalari kesilmaydi. Xato: `harflar.top.e` "A" deb oʻqilgan; 4 variant `ovoz-tekshirish-8.mp4` da (1–4 = `.tts-work/harf27/harflar.top.e~06, ~08, ~14, ~25`; 6 = `v~05`, 8 = `f~01`), tanlov kutilmoqda.
+- Yangi gʻoya (foydalanuvchi): kattalar uchun arab tili/talaffuz va Qurʼon-hadis asosida bilim testlari (erkak/ayol alohida), qiynalganini takrorlash. Taklif berildi, javob kutilmoqda. Ustoz tasdigʻisiz matn chiqarilmaydi, iymon ballga solinmaydi.
