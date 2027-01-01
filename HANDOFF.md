@@ -286,3 +286,4 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - 0.27.0 toʻliq e2e 238/238; ovoz tanlovidan keyin PR.
 - E/Ve/Fe (1, 6, 8) tanlandi va 0.27.0 branchiga qoʻyildi. Ilovada baʼzi ovozlarda aks-sado: ustma-ust chalish yoʻq, fayllarda aniq aks-sado topilmadi; 5 shubhali `ovoz-tekshirish-10.mp4` (kattakichik.top.kichik, harflar.soz.k, husnixat.daraja-ochildi, ranglar.daraja-ochildi, tafakkur.gul) — javob kutilmoqda. PR uchun ruxsat soʻralgan.
 - **PR #24** ochildi (0.27.0). Birlashgach foydalanuvchi tekshiradi, soʻng oilalarga xabar.
+- **PR #24 birlashdi** (main 15f66b4, 0.27.0). Kutilmoqda: E harfi va foizli ekran tekshiruvi; aks-sado qaysi ovozda; oilalarga xabar yuborish qarori.
