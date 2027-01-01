@@ -280,3 +280,4 @@ Pixabay'da Song Plus'ning o'zi ehtimol yo'q → umumiy elektromobil kadrlari; an
 - **Telegram mini app** (foydalanuvchi maʼqulladi): branch `claude/telegram-mini-app`, 0.26.0. Bot yoʻriqnomasi `projects/ilova-korinish/TELEGRAM-BOT.md`; botni foydalanuvchi ochadi, token kerak emas. iPhone tixo rejimida ovoz chiqdi (tasdiqlandi).
 - Bot ochildi: `@ilmli_bolajon_bot` (nomi "Ilmli bolajon"). About/Description matnlari va rasmi berildi; telefonda sinash kutilmoqda.
 - **PR #23** ochildi (0.26.0 Telegram). Eski versiya iPhone Telegramʼda ochildi, yulduz saqlandi. Birlashgach: telefonda surish/yopish/"Brauzerda ochish" tekshiruvi → `projects/ilova-korinish/OILALARGA-XABAR.md` bilan 10–20 oila.
+- **PR #23 birlashdi** (main 5447769). Kutilmoqda: Telegramʼda surish/yopish/"Brauzerda ochish" tekshiruvi, soʻng oilalarga xabar.
